@@ -3,8 +3,6 @@ const dashboard = document.querySelector("#dashboard");
 const entryForm = document.querySelector("#entry");
 const list = document.querySelector("#responses");
 const status = document.querySelector("#status");
-const cancel = document.querySelector("#cancel");
-let editing = null;
 
 async function api(path, method = "GET", data) {
   const response = await fetch("/api/admin/" + path, {
@@ -22,25 +20,37 @@ function showLogin() {
   dashboard.hidden = true;
   loginForm.hidden = false;
   list.replaceChildren();
-  resetEntry();
-}
-function resetEntry() {
-  editing = null;
   entryForm.reset();
-  document.querySelector("#entry-title").textContent = "Lisa külaline";
-  document.querySelector("#save").textContent = "Lisa";
-  cancel.hidden = true;
 }
-function edit(row) {
-  editing = row.id;
-  entryForm.elements.name.value = row.name;
-  entryForm.elements.companionName.value = row.companionName || "";
-  entryForm.elements.attendance.value = row.attendance;
-  document.querySelector("#entry-title").textContent = "Muuda vastust";
-  document.querySelector("#save").textContent = "Salvesta";
-  cancel.hidden = false;
-  entryForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  entryForm.elements.name.focus({ preventScroll: true });
+function edit(row, card) {
+  const form = document.querySelector("#edit-template").content.firstElementChild.cloneNode(true);
+  form.elements.name.value = row.name;
+  form.elements.companionName.value = row.companionName || "";
+  form.elements.attendance.value = row.attendance;
+  const message = form.querySelector(".edit-status");
+  form.querySelector(".cancel-edit").addEventListener("click", () => {
+    renderRow(row, card);
+    card.querySelector("button").focus();
+  });
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    const save = form.querySelector('[type="submit"]');
+    if (save.disabled) return;
+    const data = Object.fromEntries(new FormData(form));
+    data.id = row.id;
+    const cancel = form.querySelector(".cancel-edit");
+    save.disabled = cancel.disabled = true;
+    message.textContent = "Salvestan…";
+    try {
+      const result = await api("responses", "PATCH", data);
+      renderRow({ ...row, name: data.name.trim(), companionName: data.companionName.trim(), attendance: data.attendance }, card);
+      card.querySelector("button").focus();
+      status.textContent = result.synced ? "Muudatus salvestatud." : "Muudatus salvestatud. GitHubi koopia uueneb hiljem.";
+    } catch (error) { message.textContent = error.message; }
+    finally { save.disabled = cancel.disabled = false; }
+  });
+  card.replaceChildren(form);
+  form.elements.name.focus({ preventScroll: true });
 }
 function button(label, action) {
   const el = document.createElement("button");
@@ -49,41 +59,43 @@ function button(label, action) {
   el.addEventListener("click", action);
   return el;
 }
+function renderRow(row, card = document.createElement("article")) {
+  card.className = "response";
+  const title = document.createElement("h3");
+  title.textContent = row.name;
+  const details = document.createElement("p");
+  details.textContent = (row.attendance === "yes" ? "Tuleb peole" : "Ei saa tulla") +
+    (row.companionName ? " · Kaaslane: " + row.companionName : "");
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  actions.append(button("Muuda", () => edit(row, card)), button("Kustuta", async () => {
+    if (!confirm("Kas kustutada " + row.name + " vastus?")) return;
+    try {
+      const result = await api("responses", "DELETE", { id: row.id });
+      card.remove();
+      showEmpty();
+      status.textContent = result.synced ? "Vastus kustutatud." : "Vastus kustutatud. GitHubi koopia uueneb hiljem.";
+    } catch (error) { status.textContent = error.message; }
+  }));
+  card.replaceChildren(title, details, actions);
+  return card;
+}
+function showEmpty() {
+  const old = list.querySelector(".empty");
+  if (old) old.remove();
+  if (!list.querySelector(".response")) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "Vastuseid veel ei ole.";
+    list.append(empty);
+  }
+}
 async function refresh() {
   const result = await api("responses");
   loginForm.hidden = true;
   dashboard.hidden = false;
-  list.replaceChildren();
-  if (!result.responses.length) {
-    const empty = document.createElement("p");
-    empty.textContent = "Vastuseid veel ei ole.";
-    list.append(empty);
-  }
-  for (const row of result.responses) {
-    const card = document.createElement("article");
-    card.className = "response";
-    const title = document.createElement("h3");
-    title.textContent = row.name;
-    const details = document.createElement("p");
-    details.textContent = (row.attendance === "yes" ? "Tuleb peole" : "Ei saa tulla") +
-      (row.companionName ? " · Kaaslane: " + row.companionName : "");
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    actions.append(button("Muuda", () => edit(row)), button("Kustuta", async () => {
-      if (!confirm("Kas kustutada " + row.name + " vastus?")) return;
-      await change("DELETE", { id: row.id });
-    }));
-    card.append(title, details, actions);
-    list.append(card);
-  }
-}
-async function change(method, data) {
-  try {
-    const result = await api("responses", method, data);
-    resetEntry();
-    await refresh();
-    status.textContent = result.synced ? "Muudatus salvestatud." : "Muudatus salvestatud. GitHubi koopia uueneb hiljem.";
-  } catch (error) { status.textContent = error.message; }
+  list.replaceChildren(...result.responses.map(row => renderRow(row)));
+  showEmpty();
 }
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
@@ -97,10 +109,17 @@ loginForm.addEventListener("submit", async event => {
 entryForm.addEventListener("submit", async event => {
   event.preventDefault();
   const data = Object.fromEntries(new FormData(entryForm));
-  if (editing) data.id = editing;
-  await change(editing ? "PATCH" : "POST", data);
+  const save = entryForm.querySelector('[type="submit"]');
+  save.disabled = true;
+  try {
+    const result = await api("responses", "POST", data);
+    entryForm.reset();
+    list.append(renderRow(result.entry));
+    showEmpty();
+    status.textContent = result.synced ? "Külaline lisatud." : "Külaline lisatud. GitHubi koopia uueneb hiljem.";
+  } catch (error) { status.textContent = error.message; }
+  finally { save.disabled = false; }
 });
-cancel.addEventListener("click", resetEntry);
 document.querySelector("#logout").addEventListener("click", async () => {
   try { await api("session", "DELETE"); showLogin(); status.textContent = "Oled välja logitud."; }
   catch (error) { status.textContent = error.message; }

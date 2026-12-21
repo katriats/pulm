@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <title>Vastuste haldus · Katri ja Ats</title>
+  <link rel="stylesheet" href="/admin-v2.css">
+  <script src="/admin-v2.js" defer></script>
+</head>
+<body>
+  <main>
+    <a class="back" href="https://katriats.github.io/pulm/">← Tagasi avalehele</a>
+    <h1>Vastuste haldus</h1>
+    <form id="login" method="post" action="/api/admin/session">
+      <h2>Logi sisse</h2>
+      <label for="username">Kasutajatunnus</label>
+      <input id="username" name="username" autocomplete="username" required>
+      <label for="password">Parool</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Logi sisse</button>
+    </form>
+    <section id="dashboard" hidden>
+      <div class="toolbar"><h2>Külaliste vastused</h2><button id="logout" type="button">Logi välja</button></div>
+      <form id="entry" method="post" action="/api/admin/responses">
+        <h3 id="entry-title">Lisa külaline</h3>
+        <label for="name">Külalise nimi</label>
+        <input id="name" name="name" maxlength="100" required>
+        <label for="companion">Kaaslase nimi</label>
+        <input id="companion" name="companionName" maxlength="100" placeholder="Soovi korral">
+        <label for="attendance">Osalemine</label>
+        <select id="attendance" name="attendance" required>
+          <option value="yes">Tuleb peole</option>
+          <option value="no">Ei saa tulla</option>
+        </select>
+        <div class="actions"><button type="submit">Lisa</button></div>
+      </form>
+      <div id="responses"></div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <template id="edit-template">
+      <form class="inline-editor" aria-label="Muuda vastust">
+        <h3>Muuda vastust</h3>
+        <label>Külalise nimi <input name="name" maxlength="100" required></label>
+        <label>Kaaslase nimi <input name="companionName" maxlength="100" placeholder="Soovi korral"></label>
+        <label>Osalemine
+          <select name="attendance" required>
+            <option value="yes">Tuleb peole</option>
+            <option value="no">Ei saa tulla</option>
+          </select>
+        </label>
+        <div class="actions"><button type="submit">Salvesta</button><button type="button" class="cancel-edit">Tühista</button></div>
+        <p class="edit-status" role="status" aria-live="polite"></p>
+      </form>
+    </template>
+  </main>
+</body>
+</html>

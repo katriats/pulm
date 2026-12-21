@@ -152,3 +152,19 @@
 - Muudatused: avaldatud eraldi haldusleht ja autentitud lisamise, muutmise ning kustutamise liidesed. Parool asub Sitesi salajases seadistuses. Sünkroonimine kasutab andmebaasi hetkeseisu, et kustutatud kirjed tagasi ei ilmuks. Avalehe jalusesse lisatud sisselogimislink.
 - Kontrollid: 16 Node.js testi, JavaScripti süntaksikontroll, TypeScripti kontroll ja teenuse ehitus õnnestusid. Avaldatud teenuses kontrolliti sisselogimist, vastuste lugemist, vigase sisendi tõkestamist ja väljalogimist.
 - Tulemus: Pagesi link on valmis avaldamiseks. Päris külaliste kirjete muutmist ja kustutamist tootmiskeskkonnas ei katsetatud.
+
+## 2026-12-21 — Kirje juures muutmine
+
+- Issue: [#10](https://github.com/katriats/pulm/issues/10)
+- Eesmärk: avada muutmisvorm valitud külalise kirje juures.
+- Muudatused: Muuda avab eeltäidetud vormi sama kirje sees. Tühista taastab kirje ja Salvesta uuendab seda. Uue külalise lisamine ning kustutamine säilivad.
+- Kontrollid: JavaScripti süntaks ja TypeScripti kontroll õnnestusid.
+- Tulemus: muudatus on valmis teenuses avaldamiseks ja brauseris kontrollimiseks.
+
+## 2026-12-21 — Haldusvaate vahemälu
+
+- Issue: [#10](https://github.com/katriats/pulm/issues/10)
+- Eesmärk: vältida vana muutmisvormi kuvamist brauseri vahemälust.
+- Muudatused: uus haldusvaade ja selle failid said versioonitud aadressid. Vana aadress suunab uuele vaatele.
+- Kontrollid: brauseris oli esimesel avaldamisel vana vahemälukoopia. Teenuse uus HTML sisaldas uut vormi.
+- Tulemus: uus aadress on valmis avaldamiseks ja brauseris kontrollimiseks.
