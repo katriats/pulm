@@ -136,3 +136,11 @@
 - Muudatused: lisatud kaadrite põhine kerimine, mis arvestab suunamuutusi ja lehe piire. Puuteplaadi väiksed sammud, vormid ja klaviatuur jäävad brauseri hallata. Vähendatud liikumise eelistusel animatsiooni ei kasutata.
 - Kontrollid: 13 Node.js testi läbisid kontrolli, sealhulgas kerimise sihtpunkti ja vähendatud liikumise testid. Kontrollitud git diff --check tulemust.
 - Tulemus: muudatus on valmis Pagesis avaldamiseks. Füüsilise hiirerattaga kerimist ei ole käsitsi kontrollitud.
+
+## 2026-12-21 — Sujuvad teemavahetused ja parallaks
+
+- Issue: [#8](https://github.com/katriats/pulm/issues/8)
+- Eesmärk: muuta järgmise teema ilmumine kerimisel sujuvamaks.
+- Muudatused: teemade sisu läbipaistvus ja asend muutuvad kerimise järgi. Avalehe pilt liigub kergelt parallaksina. Kitsal ekraanil ja vähendatud liikumise eelistusel jääb sisu stabiilseks. JavaScriptita on kogu sisu nähtav.
+- Kontrollid: 15 Node.js testi läbisid kontrolli, sealhulgas teemade edenemise ja pildi liikumispiiride testid. Kontrollitud git diff --check tulemust.
+- Tulemus: muudatus on valmis Pagesis avaldamiseks.
