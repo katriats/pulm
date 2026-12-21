@@ -168,3 +168,11 @@
 - Muudatused: uus haldusvaade ja selle failid said versioonitud aadressid. Vana aadress suunab uuele vaatele.
 - Kontrollid: brauseris oli esimesel avaldamisel vana vahemälukoopia. Teenuse uus HTML sisaldas uut vormi.
 - Tulemus: uus aadress on valmis avaldamiseks ja brauseris kontrollimiseks.
+
+## 2026-12-21 — Osalejate koguarv halduslehel
+
+- Issue: [#11](https://github.com/katriats/pulm/issues/11)
+- Eesmärk: näidata peole tulevate külaliste ja kaaslaste koguarvu.
+- Muudatused: haldusvaade näitab koguarvu ning külaliste ja kaaslaste jaotust. Arv uueneb pärast lisamist, muutmist ja kustutamist. Mittetulevaid külalisi ning tühje kaaslase nimesid ei loeta.
+- Kontrollid: kõik 18 automaattesti läbisid, JavaScripti süntaks ja teenuse ehitus õnnestusid. Avaldatud haldusvaates vastas kuvatud koguarv nähtud kirjetele.
+- Tulemus: uus haldusvaade on teenuses avaldatud.
