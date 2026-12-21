@@ -120,3 +120,11 @@
 - Muudatused: vastuvõtuteenus kirjutab vastuse rsvp-data harusse piiratud tokeniga. Konflikti korral korratakse päringut. Ajastatud sünkroonimine jääb varuks ja vorm teatab viivitusest. Token lisati Sitesi salajasse seadistusse.
 - Kontrollid: kümme Node.js testi ja vormiskripti süntaksikontroll õnnestusid. Teenuse ehitus ja avaldamine õnnestusid. Tokeniga kontrolliti GitHubi faili lugemist ning sama sisu Git blob’i kirjutamist.
 - Tulemus: Pagesi muudatus on valmis üleslaadimiseks. Tervet päris külalise vastuse saatmist ei katsetatud. Token tuleb enne aegumist uuendada.
+
+## 2026-12-21 — Katri ja Atsi nimed avalehel
+
+- Issue: [#3](https://github.com/katriats/pulm/issues/3)
+- Eesmärk: kuvada avalehel suurelt Katri ja Ats ning eemaldada senised nimetused.
+- Muudatused: avalehe pealkiri ja brauseri pealkiri kasutavad nimesid. Päis kasutab initsiaale. Eemaldatud sissejuhatav silt ja uuendatud kalendrifaili pealkiri. Suure nime jaoks kohandatud kirjasuurust.
+- Kontrollid: The KNOTi näitelehel oli nimede ja kuupäeva päis. Kümme Node.js testi ning pealkirjade ja kalendrifaili kontroll õnnestusid.
+- Tulemus: muudatused on valmis Pagesis avaldamiseks.
