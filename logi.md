@@ -64,3 +64,11 @@
 - Muudatused: lisatud uue nimega stiilifail ja väiksem JPEG-pilt. Avaleht viitab uutele failidele, et vältida vanade vahemälukoopiate kasutamist. Vana stiiliaadress suunab uuele stiilile.
 - Kontrollid: varasem avalik pildifail vastas HTTP 200 ja avalik CSS sisaldas uut raami. JPEG-faili suurus on ligikaudu 0,6 MB. Käivitatud git diff --check.
 - Tulemus: muudatused on valmis avaldamiseks. Avalikku lehte tuleb pärast avaldamist kontrollida.
+
+## 2026-12-21 — Osalemisvastuste salvestamine
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: võimaldada külaliste vastuste salvestamist privaatsesse JSON-faili.
+- Muudatused: lisatud Node.js server, sisendi kontroll, kaitstud JSON-eksport ja vormi saatmisloogika. README kirjeldab seadistamist. Pagesis jääb serveri aadressi puudumisel kasutusele vastuse kopeerimine.
+- Kontrollid: Node’i test kontrollis salvestamist, korduste vältimist, päritolupiirangut ja ekspordi ligipääsu. Kohalikus brauseris salvestatud testvastus jõudis JSON-faili. Kontrollitud JavaScripti süntaksit ja git diff --check tulemust.
+- Tulemus: kohalik salvestamine töötab. Avalikuks kasutuseks tuleb server majutada püsikettaga HTTPS-keskkonda ja määrata Pagesi jaoks API aadress.

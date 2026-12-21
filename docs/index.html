@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#f8f3e9">
   <title>Pulmapidu · 2. juuli 2027</title>
   <link rel="stylesheet" href="kutse-v2.css">
-  <script src="kutse.js" defer></script>
+  <script src="rsvp-config.js" defer></script>
+  <script src="kutse-rsvp-v1.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#sisu">Liigu sisu juurde</a>
@@ -72,7 +73,7 @@
       <button class="close" type="button" aria-label="Sulge">×</button>
       <span class="eyebrow"><span class="line"></span> Vastus kutsele</span>
       <h2 id="rsvp-title">Kas tuled?</h2>
-      <p>Koosta vastus ja saada see pulma korraldajale oma tavapärase suhtluskanali kaudu.</p>
+      <p id="rsvp-description">Sinu nimi ja osalemisvastus salvestatakse pulma korraldajale. Märkuse lisamine on vabatahtlik.</p>
       <label for="guest-name">Sinu nimi</label>
       <input id="guest-name" name="name" required maxlength="100" autocomplete="name">
       <label for="attendance">Osalemine</label>
@@ -83,12 +84,12 @@
       </select>
       <label for="diet">Toitumissoovid või muu märkus (soovi korral)</label>
       <textarea id="diet" name="note" rows="2" maxlength="500"></textarea>
-      <button class="button" type="submit">Koosta vastus <span aria-hidden="true">→</span></button>
+      <button class="button" type="submit">Salvesta vastus <span aria-hidden="true">→</span></button>
+      <p id="rsvp-status" role="status" aria-live="polite"></p>
       <div id="reply" hidden>
         <label for="reply-text">Kopeeri ja saada korraldajale</label>
         <textarea id="reply-text" rows="4" readonly></textarea>
         <button class="button" type="button" id="copy-reply">Kopeeri vastus</button>
-        <p id="copy-status" role="status"></p>
       </div>
     </form>
   </dialog>

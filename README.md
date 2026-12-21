@@ -4,7 +4,7 @@ Pulma ja pulmakutsete teemaline veebilehe projekt.
 
 ## Projekti seis
 
-Praegu on olemas projekti alusdokumentatsioon. Veebilehe kujundus, sisu ja tehniline lahendus on veel kavandamisel.
+Pulmakutse on avaldatud GitHub Pagesis. Vastuste salvestamiseks on lisatud eraldi Node.js server.
 
 ## Dokumentatsioon
 
@@ -24,10 +24,44 @@ Eeldatav aadress on [katriats.github.io/pulm](https://katriats.github.io/pulm/).
 
 - `docs/index.html` sisaldab kutset ja peo üksikasju.
 - `docs/style.css` kujundab lehe ning kohandab paigutuse väikestele ekraanidele.
-- `docs/kutse.js` koostab külalise vastuse kopeerimiseks. Vastus saadetakse korraldajale külalise valitud suhtluskanalis. Leht ei salvesta ega saada vastuseid serverisse.
+- `docs/kutse-rsvp-v1.js` saadab vastuse seadistatud serverisse. Serveri aadressita saab vastuse korraldajale kopeerida.
 - `docs/pulmapidu.ics` võimaldab lisada peo kalendrisse.
 
-Kohalikuks eelvaateks käivita hoidla juurkaustas `python -m http.server 8000 --directory docs` ja ava http://localhost:8000.
+## Vastuste salvestamine
+
+GitHub Pages avaldab staatilisi faile. Vastuste salvestamiseks käivita eraldi Node.js server. Vastused asuvad serveri privaatses failis `private-data/rsvps.json` ja neid ei lisata GitHubi ega veebikausta.
+
+### Kohalik katse
+
+Käivita hoidla juurkaustas PowerShellis
+
+```powershell
+$env:RSVP_ADMIN_TOKEN = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
+node server/index.mjs
+```
+
+Ava http://localhost:8000 ja salvesta proovivastus. Fail tekib esimese vastuse järel. Säilita administraatori võti turvaliselt, kui soovid hiljem eksportida. Testid käivituvad käsuga `node --test tests/rsvp.test.mjs`.
+
+### Pagesiga ühendamine
+
+Majuta Node.js server HTTPS-i taga. Kasuta püsivat privaatset kettaruumi ja ühte serveriprotsessi. Määra serveris keskkonnamuutujad
+
+- `RSVP_ADMIN_TOKEN` vähemalt 32 märgi pikkune juhuslik salajane võti.
+- `RSVP_DATA_FILE` JSON-faili absoluutne tee püsikettal väljaspool `docs` kausta.
+- `RSVP_ALLOWED_ORIGINS` komaga eraldatud lubatud päritolud, näiteks `https://katriats.github.io`.
+- `HOST` väärtusega `0.0.0.0` ja majutaja antud `PORT`, kui server kuulab majutaja võrgus.
+
+Käivita `node server/index.mjs`. Määra failis `docs/rsvp-config.js` väärtuseks serveri täielik HTTPS-aadress koos teega `/api/rsvps`. Tühi väärtus jätab Pagesis kasutusele vastuse kopeerimise võimaluse. Salajast võtit sinna ei lisata.
+
+### Vastuste eksport
+
+Korraldaja saab serverist vastused alla laadida võtmega. Näiteks PowerShellis, kui `RSVP_ADMIN_TOKEN` on turvaliselt keskkonnamuutujas
+
+```powershell
+Invoke-WebRequest -Uri 'https://SERVERI-AADRESS/api/rsvps' -Headers @{ Authorization = "Bearer $env:RSVP_ADMIN_TOKEN" } -OutFile 'rsvps.json'
+```
+
+Hoia eksport privaatsena. Piira ligipääsu serveri kettale ja varukoopiatele ning kustuta külaliste andmed pärast nende kasutamise lõppu. Ära lisa vastuseid GitHubi. Märkuse väli on vabatahtlik ja võib sisaldada tundlikku infot.
 
 ### Kujunduse lähteallikad
 
