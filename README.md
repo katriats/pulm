@@ -7,33 +7,31 @@ Eestikeelne pulmakutse 2. juuli 2027 pulmapeole.
 ## Projekti failid
 
 - `docs/` sisaldab GitHub Pagesis avaldatavat lehte.
-- `scripts/save-public-rsvp.mjs` salvestab GitHubi kaudu kinnitatud vastused.
-- `.github/workflows/save-rsvp.yml` käivitab salvestamise uue vastuse-issue korral.
+- `receiver/` sisaldab Sitesi vastuvõtuteenuse rakenduskoodi ja migratsiooni.
+- `scripts/sync-rsvps.mjs` kopeerib vastused GitHubi andmeharusse.
 - [AGENTS.md](AGENTS.md) kirjeldab töökorraldust ja [logi.md](logi.md) arendustegevusi.
 
-## Vastamine GitHubi kaudu
+## Vastamine kontota
 
-Külaline sisestab nime ja osalemisvaliku, nõustub avaldamisega ning jätkab GitHubis. GitHubi kontoga külaline peab seal vajutama **Submit new issue**. Seejärel salvestab GitHub Actions vastuse haru `rsvp-data` faili `rsvps.json`.
+Külaline sisestab nime ja osalemisvaliku ning nõustub avaldamisega. GitHubi ega muud kontot pole vaja. Vastus salvestub vastuvõtuteenuses kohe. GitHub Actions kopeerib vastused ligikaudu iga 15 minuti järel haru `rsvp-data` faili `rsvps.json`. Käsitsi saab sünkroonida [Actionsi töövoost](https://github.com/katriats/pulm/actions/workflows/sync-rsvps.yml).
 
-Nimi, osalemine ja GitHubi kasutajanimi on avalikud nii issue’s kui ka JSON-failis. Andmed jäävad GitHubi ajalukku. Vormi kaudu ei koguta toitumisandmeid ega vabateksti. Külaline saab sama kontoga uue vastuse esitada. JSON-failis jääb kehtima uusim vastus, varasemad jäävad ajalukku.
+Nimi ja osalemine on avalikud nii vastuvõtuteenuse ekspordis kui ka GitHubis. GitHubi ajalukku jõudnud andmed võivad jääda kättesaadavaks ka pärast muutmist. Vorm ei küsi toitumisandmeid ega vabateksti. Korduskatse kasutab sama vastuse tunnust. Uus eraldi vastus saab uue tunnuse.
 
-GitHubi konto on vajalik. Korraldaja saab vastuseid vaadata [andmeharus](https://github.com/katriats/pulm/tree/rsvp-data), kui esimene vastus on salvestatud. Salvestuse tulemust näeb ka [Actionsi töövoogudes](https://github.com/katriats/pulm/actions/workflows/save-rsvp.yml).
+Teenuse aadress on `https://pulm-rsvp-2027.stoutdart257.chatgpt.site`. Teenus kasutab Sitesi D1 andmebaasi, allkirjastatud vormitunnuseid ja päringupiirangut. Avalik eksport sisaldab ainult vormis avaldamiseks märgitud andmeid.
 
-GitHub Actions peab olema lubatud ja töövoole peab olema lubatud hoidla sisu kirjutamine. Harukaitse võib salvestamist piirata. Pagesi allikas on `main` / `docs`. Vastuste haru ei kasutata Pagesi allikana.
+## Avaldamine ja kontroll
 
-## Arendamine
+Pagesi allikas on `main` / `docs`. Sünkroonimise töövoog vajab GitHub Actionsi õigust kirjutada hoidla sisu. Andmeharu ei kasutata Pagesi allikana.
 
-Käivita testid Node.js abil
+Testid käivita Node.js abil
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-Lehe kohalikuks eelvaateks käivita `python -m http.server 8000 --directory docs`. GitHubi kaudu vastamine suunab GitHubi issue vormi.
+Lehe kohalikuks eelvaateks kasuta `python -m http.server 8000 --directory docs`. Avalik vastuvõtuliides lubab vormipäringuid aadressilt `https://katriats.github.io`; kohalik eelvaade sobib kujunduse vaatamiseks.
 
-Varasem eraldi Node.js salvestusserver asub kaustas `server/` ja toetab kohalikku JSON-faili või privaatset GitHubi hoidlat. Avalik Pagesi vorm kasutab GitHub Issues ja Actions lahendust.
-
-### Kujunduse lähteallikad
+## Kujunduse lähteallikad
 
 - [Joy: Botanical Wedding Invitations](https://withjoy.com/blog/botanical-wedding-invitations/)
 - [10Web: Wedding Website Examples](https://10web.io/blog/wedding-websites/)

@@ -1,0 +1,35 @@
+import { allowed, bindings, json, preflight, verify, withinLimit } from "@/lib/rsvp";
+export const dynamic = "force-dynamic";
+export function OPTIONS() { return preflight(); }
+
+// Only the fields guests explicitly agree to publish are exported.
+export async function GET() {
+  try {
+    const { db } = bindings();
+    const result = await db.prepare("SELECT id, name, attendance, submitted_at AS submittedAt FROM responses ORDER BY submitted_at, id").all();
+    return json({ responses: result.results });
+  } catch { return json({ error: "Eksport ebaõnnestus." }, 503); }
+}
+export async function POST(request: Request) {
+  if (!allowed(request)) return json({ error: "Päritolu pole lubatud." }, 403);
+  if (!(request.headers.get("Content-Type") || "").toLowerCase().startsWith("application/json")) return json({ error: "Vigane vorming." }, 415);
+  if (Number(request.headers.get("Content-Length") || 0) > 2048) return json({ error: "Vastus on liiga pikk." }, 413);
+  try {
+    if (!await withinLimit(request)) return json({ error: "Proovi hiljem uuesti." }, 429);
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).length > 2048) return json({ error: "Vastus on liiga pikk." }, 413);
+    let input;
+    try { input = JSON.parse(raw); } catch { return json({ error: "Vigane vastus." }, 400); }
+    if (!input || !await verify(request, input.nonce)) return json({ error: "Vorm aegus. Proovi uuesti." }, 403);
+    const name = typeof input.name === "string" ? input.name.trim() : "";
+    if (!name || name.length > 100 || /[\u0000-\u001f]/.test(name) ||
+      !["yes", "no"].includes(input.attendance) || input.publicConsent !== true ||
+      typeof input.id !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(input.id)) {
+      return json({ error: "Kontrolli nime, osalemisvalikut ja nõusolekut." }, 400);
+    }
+    const { db } = bindings();
+    await db.prepare("INSERT OR IGNORE INTO responses (id, name, attendance, submitted_at) VALUES (?, ?, ?, ?)")
+      .bind(input.id, name, input.attendance, new Date().toISOString()).run();
+    return json({ ok: true });
+  } catch { return json({ error: "Salvestamine ebaõnnestus." }, 503); }
+}

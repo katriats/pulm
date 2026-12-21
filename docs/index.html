@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3e9">
   <title>Pulmapidu · 2. juuli 2027</title>
-  <link rel="stylesheet" href="kutse-v3.css">
-  <script src="kutse-github-v1.js" defer></script>
+  <link rel="stylesheet" href="kutse-v4.css">
+  <script src="kutse-kontota-v1.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#sisu">Liigu sisu juurde</a>
@@ -72,7 +72,7 @@
       <button class="close" type="button" aria-label="Sulge">×</button>
       <span class="eyebrow"><span class="line"></span> Vastus kutsele</span>
       <h2 id="rsvp-title">Kas tuled?</h2>
-      <p id="rsvp-description">Jätkamiseks logi GitHubi sisse ja vajuta seal „Submit new issue“. Sinu nimi, osalemisvastus ja GitHubi kasutajanimi on avalikud ning jäävad hoidla ajalukku.</p>
+      <p id="rsvp-description">Sisesta oma nimi ja osalemisvalik. Vastus on avalik ning kopeeritakse GitHubi hoidlasse. Kontot pole vaja.</p>
       <label for="guest-name">Sinu nimi</label>
       <input id="guest-name" name="name" required maxlength="100" autocomplete="name">
       <label for="attendance">Osalemine</label>
@@ -82,7 +82,7 @@
         <option value="no">Seekord ei saa tulla</option>
       </select>
       <label class="consent"><input type="checkbox" name="consent" required> Mõistan ja nõustun, et minu vastus on avalik.</label>
-      <button class="button" type="submit">Jätka GitHubis <span aria-hidden="true">→</span></button>
+      <button class="button" type="submit">Salvesta vastus <span aria-hidden="true">→</span></button>
       <p id="rsvp-status" role="status" aria-live="polite"></p>
     </form>
   </dialog>

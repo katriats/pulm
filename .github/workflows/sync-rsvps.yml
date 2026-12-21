@@ -1,20 +1,20 @@
-name: Pulmakutse vastuse salvestamine
+name: Pulmakutse vastuste sünkroonimine
 
 on:
-  issues:
-    types: [opened]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  save:
-    if: startsWith(github.event.issue.title, '[Pulmakutse RSVP]')
+  sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: node scripts/save-public-rsvp.mjs
+      - run: node scripts/sync-rsvps.mjs
         env:
           GH_TOKEN: ${{ github.token }}
