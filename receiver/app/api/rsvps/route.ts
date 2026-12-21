@@ -2,7 +2,7 @@ import { allowed, bindings, json, preflight, verify, withinLimit } from "@/lib/r
 export const dynamic = "force-dynamic";
 export function OPTIONS() { return preflight(); }
 
-// Only the fields guests explicitly agree to publish are exported.
+// Export only the fields needed for attendance.
 export async function GET() {
   try {
     const { db } = bindings();
@@ -23,9 +23,9 @@ export async function POST(request: Request) {
     if (!input || !await verify(request, input.nonce)) return json({ error: "Vorm aegus. Proovi uuesti." }, 403);
     const name = typeof input.name === "string" ? input.name.trim() : "";
     if (!name || name.length > 100 || /[\u0000-\u001f]/.test(name) ||
-      !["yes", "no"].includes(input.attendance) || input.publicConsent !== true ||
+      !["yes", "no"].includes(input.attendance) ||
       typeof input.id !== "string" || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(input.id)) {
-      return json({ error: "Kontrolli nime, osalemisvalikut ja nõusolekut." }, 400);
+      return json({ error: "Kontrolli nime ja osalemisvalikut." }, 400);
     }
     const { db } = bindings();
     await db.prepare("INSERT OR IGNORE INTO responses (id, name, attendance, submitted_at) VALUES (?, ?, ?, ?)")

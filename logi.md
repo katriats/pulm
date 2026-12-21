@@ -96,3 +96,11 @@
 - Muudatused: avaldatud Sitesi vastuvõtuteenus D1 andmebaasiga. Vorm saadab nõusolekuga nime ja osalemisvaliku otse teenusele. Lisatud GitHub Actionsi sünkroonimine haru rsvp-data faili rsvps.json. Varasem GitHubi issue vormi töövoog on eemaldatud.
 - Kontrollid: teenuse ehitus õnnestus. Avalik eksport ja vormitunnus vastasid HTTP 200, eelkontroll HTTP 204 ning vigane sisend HTTP 400. Seitse Node’i testi läbisid kontrolli.
 - Tulemus: Pagesi ühendus ja GitHubi sünkroonimine on avaldamiseks valmis. Sünkroonimist tuleb pärast üleslaadimist käivitada ja kontrollida.
+
+## 2026-12-21 — RSVP vormi lihtsustamine
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: eemaldada vormilt selgitustekst ja avaldamise nõusoleku märkeruut.
+- Muudatused: eemaldatud mõlemad tekstid ja märkeruut. Vorm ja vastuvõtuteenus salvestavad vastuse ilma nõusolekuväljata. Avalik eksport ja GitHubi sünkroonimine säilivad.
+- Kontrollid: JavaScripti süntaks, seitse olemasolevat Node’i testi ja git diff --check läbisid kontrolli. Vastuvõtuteenuse ehitus ja avaldamine õnnestusid.
+- Tulemus: teenus on uuendatud. Pagesi muudatus avaldatakse koos selle sissekandega.
