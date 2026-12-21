@@ -35,3 +35,9 @@ test('sünkroonib JSON-faili ja väldib tarbetut kirjutamist', async () => {
   assert.equal(writes, 1);
   assert.deepEqual(saved, [entry]);
 });
+
+test('säilitab kaaslase nime ja kontrollib selle pikkust', () => {
+  const entry = { id: randomUUID(), name: 'Õie Test', companionName: 'Mari Test', attendance: 'yes', submittedAt: '2027-01-01T10:00:00Z' };
+  assert.deepEqual(validateResponses({ responses: [entry] }), [entry]);
+  assert.throws(() => validateResponses({ responses: [{ ...entry, companionName: 'x'.repeat(101) }] }));
+});

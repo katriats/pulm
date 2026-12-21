@@ -104,3 +104,11 @@
 - Muudatused: eemaldatud mõlemad tekstid ja märkeruut. Vorm ja vastuvõtuteenus salvestavad vastuse ilma nõusolekuväljata. Avalik eksport ja GitHubi sünkroonimine säilivad.
 - Kontrollid: JavaScripti süntaks, seitse olemasolevat Node’i testi ja git diff --check läbisid kontrolli. Vastuvõtuteenuse ehitus ja avaldamine õnnestusid.
 - Tulemus: teenus on uuendatud. Pagesi muudatus avaldatakse koos selle sissekandega.
+
+## 2026-12-21 — Kaaslase nimi vastusevormil
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: lisada valikuline kaaslase nime väli.
+- Muudatused: vorm saadab kaaslase nime vastuvõtuteenusele. D1 migratsioon lisab valikulise veeru ning GitHubi sünkroonimine säilitab nime JSON-failis. README kirjeldab uut välja ja andmete avalikkust.
+- Kontrollid: kaheksa Node.js testi ja vormiskripti süntaksikontroll õnnestusid. Teenuse ehitus ja avaldamine õnnestusid ning avalik eksport vastas edukalt.
+- Tulemus: Pagesi muudatus on valmis üleslaadimiseks. Päris kaaslase nimega vastuse saatmist tootmiskeskkonnas ei katsetatud.

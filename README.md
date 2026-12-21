@@ -13,11 +13,11 @@ Eestikeelne pulmakutse 2. juuli 2027 pulmapeole.
 
 ## Vastamine kontota
 
-Külaline sisestab nime ja osalemisvaliku. GitHubi ega muud kontot pole vaja. Vastus salvestub vastuvõtuteenuses kohe. GitHub Actions kopeerib vastused ligikaudu iga 15 minuti järel haru `rsvp-data` faili `rsvps.json`. Käsitsi saab sünkroonida [Actionsi töövoost](https://github.com/katriats/pulm/actions/workflows/sync-rsvps.yml).
+Külaline sisestab nime, soovi korral kaaslase nime ja osalemisvaliku. GitHubi ega muud kontot pole vaja. Vastus salvestub vastuvõtuteenuses kohe. GitHub Actions kopeerib vastused ligikaudu iga 15 minuti järel haru `rsvp-data` faili `rsvps.json`. Käsitsi saab sünkroonida [Actionsi töövoost](https://github.com/katriats/pulm/actions/workflows/sync-rsvps.yml).
 
-Nimi ja osalemine on avalikud nii vastuvõtuteenuse ekspordis kui ka GitHubis. GitHubi ajalukku jõudnud andmed võivad jääda kättesaadavaks ka pärast muutmist. Vorm ei küsi toitumisandmeid ega vabateksti. Korduskatse kasutab sama vastuse tunnust. Uus eraldi vastus saab uue tunnuse.
+Nimed ja osalemine on avalikud nii vastuvõtuteenuse ekspordis kui ka GitHubis. GitHubi ajalukku jõudnud andmed võivad jääda kättesaadavaks ka pärast muutmist. Vorm ei küsi toitumisandmeid ega vabateksti. Korduskatse kasutab sama vastuse tunnust. Uus eraldi vastus saab uue tunnuse.
 
-Teenuse aadress on `https://pulm-rsvp-2027.stoutdart257.chatgpt.site`. Teenus kasutab Sitesi D1 andmebaasi, allkirjastatud vormitunnuseid ja päringupiirangut. Avalik eksport sisaldab nime ja osalemisvalikut.
+Teenuse aadress on `https://pulm-rsvp-2027.stoutdart257.chatgpt.site`. Teenus kasutab Sitesi D1 andmebaasi, allkirjastatud vormitunnuseid ja päringupiirangut. Avalik eksport sisaldab nime, soovi korral kaaslase nime ja osalemisvalikut.
 
 ## Avaldamine ja kontroll
 

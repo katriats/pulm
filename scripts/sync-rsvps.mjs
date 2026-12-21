@@ -8,11 +8,12 @@ export function validateResponses(payload) {
     if (!item || typeof item.id !== 'string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(item.id) ||
         ids.has(item.id) || typeof item.name !== 'string' || !item.name.trim() || item.name.length > 100 ||
         /[\u0000-\u001f]/.test(item.name) || !['yes', 'no'].includes(item.attendance) ||
+        (item.companionName != null && (typeof item.companionName !== 'string' || item.companionName.length > 100 || /[\u0000-\u001f]/.test(item.companionName))) ||
         typeof item.submittedAt !== 'string' || !Number.isFinite(Date.parse(item.submittedAt))) {
       throw new Error('Vigane vastus.');
     }
     ids.add(item.id);
-    return { id: item.id, name: item.name, attendance: item.attendance, submittedAt: item.submittedAt };
+    return { id: item.id, name: item.name, ...(item.companionName ? { companionName: item.companionName } : {}), attendance: item.attendance, submittedAt: item.submittedAt };
   }).sort((a, b) => a.submittedAt.localeCompare(b.submittedAt) || a.id.localeCompare(b.id));
 }
 
