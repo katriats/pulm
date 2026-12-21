@@ -176,3 +176,11 @@
 - Muudatused: haldusvaade näitab koguarvu ning külaliste ja kaaslaste jaotust. Arv uueneb pärast lisamist, muutmist ja kustutamist. Mittetulevaid külalisi ning tühje kaaslase nimesid ei loeta.
 - Kontrollid: kõik 18 automaattesti läbisid, JavaScripti süntaks ja teenuse ehitus õnnestusid. Avaldatud haldusvaates vastas kuvatud koguarv nähtud kirjetele.
 - Tulemus: uus haldusvaade on teenuses avaldatud.
+
+## 2026-12-21 — Kutse pulmapeole avalehel
+
+- Issue: [#12](https://github.com/katriats/pulm/issues/12)
+- Eesmärk: lisada avalehe tervitusplokki tekst „Kutse pulmapeole“.
+- Muudatused: tekst lisati Katri ja Atsi nimede kohale, kasutades olemasolevat kujundust.
+- Kontrollid: HTML-i kontroll kinnitas teksti olemasolu ja asukoha. Kõik 18 automaattesti läbisid ning git diff --check õnnestus.
+- Tulemus: muudatus on valmis GitHub Pagesis avaldamiseks.
