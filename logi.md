@@ -184,3 +184,11 @@
 - Muudatused: tekst lisati Katri ja Atsi nimede kohale, kasutades olemasolevat kujundust.
 - Kontrollid: HTML-i kontroll kinnitas teksti olemasolu ja asukoha. Kõik 18 automaattesti läbisid ning git diff --check õnnestus.
 - Tulemus: muudatus on valmis GitHub Pagesis avaldamiseks.
+
+## 2026-12-21 — Peopaiga aadressi uuendus
+
+- Issue: [#13](https://github.com/katriats/pulm/issues/13)
+- Eesmärk: kuvada aadress kujul „Side tn 25, Luige, Harju maakond“.
+- Muudatused: uuendatud peo info, asukoha jaotise, kaardilingi ning kalendrifyli aadress.
+- Kontrollid: kontrollisin aadressi olemasolu HTML-is, kaardilingis ja kalendrifylis. Kõik 18 automaattesti läbisid ning git diff --check õnnestus.
+- Tulemus: muudatus on valmis avaldamiseks.
