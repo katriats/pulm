@@ -48,3 +48,11 @@
 - Muudatused: dokumenteeritud toimiva avaldamise kontroll.
 - Kontrollid: GitHubi API näitas olekut built ning allikat main /docs. Avaleht ja lilleillustratsioon vastasid HTTP 200.
 - Tulemus: Pages töötab aadressil https://katriats.github.io/pulm/.
+
+## 2026-12-21 — Pulmapaiga akvarell avalehel
+
+- Issue: [#4](https://github.com/katriats/pulm/issues/4)
+- Eesmärk: lisada kasutaja antud akvarell pulmakutsele.
+- Muudatused: uus pilt on avalehe põhillustratsioon. Pildiraam näitab tervet pilti ja kohandub ekraani laiusega. Varasem lilleillustratsioon kaunistab peoinfo jaotise pealkirja.
+- Kontrollid: kontrollitud pildi mõõtmeid, brauseris avalehe paigutust ning pildi ja stiilide laadimist. Käivitatud git diff --check.
+- Tulemus: maja ja paar on eelvaates tervikuna nähtavad.
