@@ -22,3 +22,11 @@
 - Muudatused: lisatud docs/index.html eestikeelse avalehega ning README-sse avaldamisjuhis.
 - Kontrollid: kontrollitud HTML-i põhielemente ja käivitatud git diff --cached --check. Hoidla on privaatne ning praegusel kontol puudub administraatoriõigus.
 - Tulemus: failid on avaldamiseks valmis. Pagesi seadistus ja avaliku aadressi kontroll on veel ees.
+
+## 2026-12-21 — Pagesi seadistuse kontroll
+
+- Issue: [#2](https://github.com/katriats/pulm/issues/2)
+- Eesmärk: lubada Pagesi avaldamine ja kontrollida lehe kättesaadavust.
+- Muudatused: proovitud GitHubi API kaudu määrata allikaks main-haru docs-kaust.
+- Kontrollid: API tagastas seadistamisel ja lugemisel HTTP 404. Kasutaja õiguste kontroll näitas, et praegusel kontol puudub hoidla administraatoriõigus.
+- Tulemus: Pagesi aktiveerimine jäi pooleli. Hoidla administraator peab seadetes valima Settings → Pages → Deploy from a branch → main → /docs. Avaliku lehe kontroll tuleb teha pärast aktiveerimist.
