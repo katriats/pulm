@@ -192,3 +192,11 @@
 - Muudatused: uuendatud peo info, asukoha jaotise, kaardilingi ning kalendrifyli aadress.
 - Kontrollid: kontrollisin aadressi olemasolu HTML-is, kaardilingis ja kalendrifylis. Kõik 18 automaattesti läbisid ning git diff --check õnnestus.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-21 — E-posti teavituste ühendus
+
+- Issue: [#14](https://github.com/katriats/pulm/issues/14)
+- Eesmärk: saata korraldajale uue osalemiskinnituse kohta e-kiri.
+- Muudatused: lisasin Google Apps Scripti vahendaja, teenuse ühenduse ja seadistusjuhise. Teavitus käivitub ainult uue tulekuga vastuse salvestamisel. Saatmise tõrge jätab vastuse alles.
+- Kontrollid: 22 automaattesti läbisid, TypeScripti kontroll õnnestus. Google’i vahendaja autentimist ja kordustõket kontrollisin simulatsiooniga.
+- Tulemus: ühendus vajab Google Apps Scripti veebirakenduse avaldamist ning salajaste keskkonnamuutujate seadistamist. Tegelikku e-kirja pole saadetud.

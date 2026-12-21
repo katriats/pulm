@@ -11,3 +11,7 @@ Siin on Sitesis töötava vastuvõtuteenuse rakenduskood ja andmebaasi skeemi mi
 Need failid on kasutusel oleva Sitesi teenuse rakenduskoodi koopia. Teenuse avaldamine toimub Sitesi projektis „Pulmakutse vastuvõtt“. Skeemi muutmisel tuleb Sitesis rakendada uus D1 migratsioon.
 
 Haldusleht asub aadressil /admin. Parool on Sitesi salajases seadistuses `ADMIN_PASSWORD`. Haldusliides kasutab allkirjastatud HttpOnly seansiküpsist ja kontrollib muutmispäringu päritolu.
+
+## E-posti teavitused
+
+Google Apps Scripti seadistus on kaustas [google-apps-script](google-apps-script/README.md). Teavitus saadetakse uue osalemiskinnituse salvestamisel, kui ühendus on seadistatud.

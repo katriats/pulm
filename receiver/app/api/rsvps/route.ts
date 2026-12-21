@@ -1,3 +1,5 @@
+import { env } from "cloudflare:workers";
+import { notifyAttending } from "@/lib/rsvp-email.mjs";
 import { publishSnapshot } from "@/lib/github-rsvp.mjs";
 import { githubToken, loadResponses } from "@/lib/admin";
 import { allowed, bindings, json, preflight, verify, withinLimit } from "@/lib/rsvp";
@@ -34,8 +36,14 @@ export async function POST(request: Request) {
       return json({ error: "Kontrolli nime ja osalemisvalikut." }, 400);
     }
     const { db } = bindings();
-    await db.prepare("INSERT OR IGNORE INTO responses (id, name, companion_name, attendance, submitted_at) VALUES (?, ?, ?, ?, ?)")
+    const inserted = await db.prepare("INSERT OR IGNORE INTO responses (id, name, companion_name, attendance, submitted_at) VALUES (?, ?, ?, ?, ?)")
       .bind(input.id, name, companionName || null, input.attendance, new Date().toISOString()).run();
+    if (inserted.meta.changes && input.attendance === "yes") {
+      const settings = env as unknown as { RSVP_RELAY_URL?: string; RSVP_RELAY_SECRET?: string };
+      await notifyAttending({ id: input.id, name, companionName, attendance: input.attendance }, {
+        url: settings.RSVP_RELAY_URL, secret: settings.RSVP_RELAY_SECRET
+      });
+    }
     const synced = await publishSnapshot(loadResponses, githubToken());
     return json({ ok: true, synced });
   } catch { return json({ error: "Salvestamine ebaõnnestus." }, 503); }
