@@ -40,3 +40,11 @@
 - Muudatused: loodud botaanilise akvarelliga kohanduv avaleht, peo info, kaardilink, kalendrifail ja vastuse kopeerimise vorm. README-sse lisatud kasutusjuhis ja kujunduse lähteallikad.
 - Kontrollid: uuritud pulmakutsete veebinäiteid, kontrollitud brauseris avalehe kujundust ja vastuse koostamist. Kontrollitud JavaScripti süntaksit, failiviiteid, ankruid, kuupäeva ja kalendriaega ning git diff --check tulemust.
 - Tulemus: leht on avaldamiseks valmis. Vastus kopeeritakse korraldajale saatmiseks; automaatset vastuvõttu pole seadistatud. Avalik Pagesi aadress sõltub issue #2 aktiveerimisest.
+
+## 2026-12-21 — Pagesi avaldamine kinnitatud
+
+- Issue: [#2](https://github.com/katriats/pulm/issues/2)
+- Eesmärk: kontrollida aktiveeritud GitHub Pagesi lehte.
+- Muudatused: dokumenteeritud toimiva avaldamise kontroll.
+- Kontrollid: GitHubi API näitas olekut built ning allikat main /docs. Avaleht ja lilleillustratsioon vastasid HTTP 200.
+- Tulemus: Pages töötab aadressil https://katriats.github.io/pulm/.
