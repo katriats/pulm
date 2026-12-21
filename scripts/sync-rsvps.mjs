@@ -19,9 +19,6 @@ export function validateResponses(payload) {
 
 export async function syncRsvps({ repository, token, defaultBranch = 'main', fetchImpl = fetch }) {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repository || '') || !token) throw new Error('GitHubi seadistus puudub.');
-  const source = await fetchImpl(sourceUrl, { cache: 'no-store' });
-  if (!source.ok) throw new Error('Vastuvõtuteenuse lugemine ebaõnnestus.');
-  const responses = validateResponses(await source.json());
   const base = 'https://api.github.com/repos/' + repository;
   const call = (suffix, options = {}) => fetchImpl(base + suffix, {
     ...options,
@@ -45,23 +42,21 @@ export async function syncRsvps({ repository, token, defaultBranch = 'main', fet
   for (let attempt = 0; attempt < 8; attempt++) {
     const current = await call('/contents/rsvps.json?ref=' + branch);
     let sha;
+    let previous;
     if (current.ok) {
       const file = await current.json();
       sha = file.sha;
-      if (file.encoding === 'base64') {
-        const previous = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
-        // Keep any responses collected by the earlier GitHub issue form.
-        if (!Array.isArray(previous)) throw new Error('Vigane olemasolev andmefail.');
-        for (const entry of previous) {
-          if (!entry.id && entry.issueNumber) throw new Error('Varasemad vastused vajavad käsitsi ühendamist.');
-        }
-        const byId = new Map(previous.map(entry => [entry.id, entry]));
-        for (const entry of responses) byId.set(entry.id, entry);
-        responses.splice(0, responses.length, ...Array.from(byId.values()).sort((a, b) =>
-          a.submittedAt.localeCompare(b.submittedAt) || a.id.localeCompare(b.id)));
-        if (JSON.stringify(previous) === JSON.stringify(responses)) return responses.length;
-      } else throw new Error('Andmefail on liiga suur.');
+      if (file.encoding !== 'base64') throw new Error('Andmefail on liiga suur.');
+      previous = JSON.parse(Buffer.from(file.content, 'base64').toString('utf8'));
+      if (!Array.isArray(previous) || previous.some(entry => !entry.id)) {
+        throw new Error('Varasemad vastused vajavad käsitsi ühendamist.');
+      }
     } else if (current.status !== 404) throw new Error('Andmefaili lugemine ebaõnnestus.');
+    // Read the database after the GitHub SHA so retries include recent edits and deletions.
+    const source = await fetchImpl(sourceUrl, { cache: 'no-store' });
+    if (!source.ok) throw new Error('Vastuvõtuteenuse lugemine ebaõnnestus.');
+    const responses = validateResponses(await source.json());
+    if (previous && JSON.stringify(previous) === JSON.stringify(responses)) return responses.length;
     const result = await call('/contents/rsvps.json', {
       method: 'PUT',
       body: JSON.stringify({

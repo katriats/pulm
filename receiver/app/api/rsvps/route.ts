@@ -1,4 +1,5 @@
-import { publishRsvp } from "@/lib/github-rsvp.mjs";
+import { publishSnapshot } from "@/lib/github-rsvp.mjs";
+import { githubToken, loadResponses } from "@/lib/admin";
 import { allowed, bindings, json, preflight, verify, withinLimit } from "@/lib/rsvp";
 export const dynamic = "force-dynamic";
 export function OPTIONS() { return preflight(); }
@@ -35,14 +36,7 @@ export async function POST(request: Request) {
     const { db } = bindings();
     await db.prepare("INSERT OR IGNORE INTO responses (id, name, companion_name, attendance, submitted_at) VALUES (?, ?, ?, ?, ?)")
       .bind(input.id, name, companionName || null, input.attendance, new Date().toISOString()).run();
-    const saved = await db.prepare("SELECT id, name, companion_name AS companionName, attendance, submitted_at AS submittedAt FROM responses WHERE id = ?")
-      .bind(input.id).first<{ id: string; name: string; companionName: string | null; attendance: string; submittedAt: string }>();
-    let synced = false;
-    if (saved) {
-      const token = (await import("cloudflare:workers")).env as unknown as { GITHUB_RSVP_TOKEN?: string };
-      const entry = { id: saved.id, name: saved.name, ...(saved.companionName ? { companionName: saved.companionName } : {}), attendance: saved.attendance, submittedAt: saved.submittedAt };
-      synced = await publishRsvp(entry, token.GITHUB_RSVP_TOKEN);
-    }
+    const synced = await publishSnapshot(loadResponses, githubToken());
     return json({ ok: true, synced });
   } catch { return json({ error: "Salvestamine ebaõnnestus." }, 503); }
 }

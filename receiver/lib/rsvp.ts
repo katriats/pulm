@@ -20,7 +20,7 @@ export function bindings() {
   if (!values.DB || !values.RSVP_SIGNING_KEY) throw new Error("Seadistus puudub");
   return { db: values.DB, key: values.RSVP_SIGNING_KEY };
 }
-async function sign(value: string) {
+export async function sign(value: string) {
   const { key } = bindings();
   const encoder = new TextEncoder();
   const cryptoKey = await crypto.subtle.importKey("raw", encoder.encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -45,14 +45,14 @@ export async function verify(request: Request, token: unknown) {
   for (let i = 0; i < expected.length; i++) diff |= expected.charCodeAt(i) ^ parts[2].charCodeAt(i);
   return diff === 0;
 }
-export async function withinLimit(request: Request) {
+export async function withinLimit(request: Request, scope = "rsvp", limit = 12) {
   const { db } = bindings();
   const minute = Math.floor(Date.now() / 60000);
-  const bucket = await sign("rate|" + ip(request) + "|" + minute);
+  const bucket = await sign("rate|" + scope + "|" + ip(request) + "|" + minute);
   const row = await db.prepare("INSERT INTO limits (bucket, count, expires) VALUES (?, 1, ?) ON CONFLICT(bucket) DO UPDATE SET count = count + 1 RETURNING count")
     .bind(bucket, (minute + 2) * 60000).first<{count: number}>();
   await db.prepare("DELETE FROM limits WHERE expires < ?").bind(Date.now()).run();
-  return !!row && row.count <= 12;
+  return !!row && row.count <= limit;
 }
 export function preflight() {
   return new Response(null, { status: 204, headers });

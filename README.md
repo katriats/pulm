@@ -35,3 +35,9 @@ Lehe kohalikuks eelvaateks kasuta `python -m http.server 8000 --directory docs`.
 
 - [Joy: Botanical Wedding Invitations](https://withjoy.com/blog/botanical-wedding-invitations/)
 - [10Web: Wedding Website Examples](https://10web.io/blog/wedding-websites/)
+
+## Vastuste haldus
+
+Avalehe all paremal olev link avab Sitesi halduslehe. Sisseloginud korraldaja saab vastuseid lisada, muuta ja kustutada. Halduslehe parool asub Sitesi salajases seadistuses `ADMIN_PASSWORD`. Kasutajatunnus on `admin`. Kasuta tugevat unikaalset parooli ja uuenda seda teenuse seadistuses.
+
+Muudatused salvestuvad D1 andmebaasis ning teenus uuendab kohe `rsvp-data/rsvps.json` faili. Ajastatud sünkroonimine taastab andmebaasi hetkeseisu tõrgete järel. GitHubi varasemates commit'ides võivad kustutatud andmed alles jääda.

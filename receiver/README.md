@@ -9,3 +9,5 @@ Siin on Sitesis töötava vastuvõtuteenuse rakenduskood ja andmebaasi skeemi mi
 - GitHub Actions loeb tõrgete puhuks ekspordi ja kopeerib selle haru `rsvp-data` faili `rsvps.json`.
 
 Need failid on kasutusel oleva Sitesi teenuse rakenduskoodi koopia. Teenuse avaldamine toimub Sitesi projektis „Pulmakutse vastuvõtt“. Skeemi muutmisel tuleb Sitesis rakendada uus D1 migratsioon.
+
+Haldusleht asub aadressil /admin. Parool on Sitesi salajases seadistuses `ADMIN_PASSWORD`. Haldusliides kasutab allkirjastatud HttpOnly seansiküpsist ja kontrollib muutmispäringu päritolu.

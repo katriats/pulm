@@ -144,3 +144,11 @@
 - Muudatused: teemade sisu läbipaistvus ja asend muutuvad kerimise järgi. Avalehe pilt liigub kergelt parallaksina. Kitsal ekraanil ja vähendatud liikumise eelistusel jääb sisu stabiilseks. JavaScriptita on kogu sisu nähtav.
 - Kontrollid: 15 Node.js testi läbisid kontrolli, sealhulgas teemade edenemise ja pildi liikumispiiride testid. Kontrollitud git diff --check tulemust.
 - Tulemus: muudatus on valmis Pagesis avaldamiseks.
+
+## 2026-12-21 — Vastuste haldusleht
+
+- Issue: [#9](https://github.com/katriats/pulm/issues/9)
+- Eesmärk: lisada sisselogimine ja vastuste haldamine.
+- Muudatused: avaldatud eraldi haldusleht ja autentitud lisamise, muutmise ning kustutamise liidesed. Parool asub Sitesi salajases seadistuses. Sünkroonimine kasutab andmebaasi hetkeseisu, et kustutatud kirjed tagasi ei ilmuks. Avalehe jalusesse lisatud sisselogimislink.
+- Kontrollid: 16 Node.js testi, JavaScripti süntaksikontroll, TypeScripti kontroll ja teenuse ehitus õnnestusid. Avaldatud teenuses kontrolliti sisselogimist, vastuste lugemist, vigase sisendi tõkestamist ja väljalogimist.
+- Tulemus: Pagesi link on valmis avaldamiseks. Päris külaliste kirjete muutmist ja kustutamist tootmiskeskkonnas ei katsetatud.

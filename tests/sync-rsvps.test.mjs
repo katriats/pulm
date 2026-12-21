@@ -41,3 +41,17 @@ test('säilitab kaaslase nime ja kontrollib selle pikkust', () => {
   assert.deepEqual(validateResponses({ responses: [entry] }), [entry]);
   assert.throws(() => validateResponses({ responses: [{ ...entry, companionName: 'x'.repeat(101) }] }));
 });
+
+test('sünkroonimine eemaldab andmebaasist kustutatud kirje', async () => {
+  const old = [{ id: randomUUID(), name: 'Õie Test', attendance: 'yes', submittedAt: '2027-01-01T10:00:00Z' }];
+  let saved;
+  const fetchImpl = async (url, options) => {
+    if (url === sourceUrl) return Response.json({ responses: [] });
+    if (url.includes('/git/ref/heads/')) return Response.json({});
+    if (!options.method) return Response.json({ sha: 'sha', encoding: 'base64', content: Buffer.from(JSON.stringify(old)).toString('base64') });
+    saved = JSON.parse(Buffer.from(JSON.parse(options.body).content, 'base64').toString('utf8'));
+    return Response.json({});
+  };
+  assert.equal(await syncRsvps({ repository: 'katriats/pulm', token: 'test', fetchImpl }), 0);
+  assert.deepEqual(saved, []);
+});
