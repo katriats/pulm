@@ -1,0 +1,16 @@
+
+## 2026-12-21 — Projekti alusdokumendid
+
+- Issue: [#1](https://github.com/katriats/pulm/issues/1)
+- Eesmärk: luua pulmalehe arenduse tööjuhised, ülevaade ja tegevuslogi.
+- Muudatused: lisatud `AGENTS.md` töökorraldusega, täiendatud `README.md` projekti kirjelduse ja dokumentatsiooni linkidega ning loodud `logi.md`.
+- Kontrollid: loetud hoidla algne README, kontrollitud avatud ja suletud issue’sid ning vaadatud loodud juhised ja README üle. Käivitatud `git diff --check`.
+- Tulemus: alusdokumendid on eraldi harus ja ootavad heakskiitu. Järgmine samm on muudatuste ülevaatus.
+
+## 2026-12-21 — Avaldamise loa täpsustus
+
+- Issue: [#1](https://github.com/katriats/pulm/issues/1)
+- Eesmärk: kajastada kasutaja kinnitust ja püsivat üleslaadimise luba.
+- Muudatused: täpsustatud AGENTS.md juhiseid nii, et kontrollitud muudatused võib edaspidi üles laadida eraldi kinnitust ootamata.
+- Kontrollid: kontrollitud kohaliku ja kaug-hoidla seisu ning käivitatud git diff --cached --check enne täpsustust.
+- Tulemus: dokumendid on avaldamiseks kinnitatud.
