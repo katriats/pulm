@@ -72,3 +72,11 @@
 - Muudatused: lisatud Node.js server, sisendi kontroll, kaitstud JSON-eksport ja vormi saatmisloogika. README kirjeldab seadistamist. Pagesis jääb serveri aadressi puudumisel kasutusele vastuse kopeerimine.
 - Kontrollid: Node’i test kontrollis salvestamist, korduste vältimist, päritolupiirangut ja ekspordi ligipääsu. Kohalikus brauseris salvestatud testvastus jõudis JSON-faili. Kontrollitud JavaScripti süntaksit ja git diff --check tulemust.
 - Tulemus: kohalik salvestamine töötab. Avalikuks kasutuseks tuleb server majutada püsikettaga HTTPS-keskkonda ja määrata Pagesi jaoks API aadress.
+
+## 2026-12-21 — GitHubi JSON-salvestuse tugi
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: võimaldada vastuste salvestamist GitHubi hoidlasse.
+- Muudatused: lisatud GitHubi salvestusliides, eraldi andmeharu ja privaatse hoidla kontroll. Server kasutab salajast võtit. README kirjeldab seadistamist.
+- Kontrollid: GitHub näitas, et katriats/pulm on avalik. Automaattestid kontrollisid kohaliku faili salvestust ja GitHubi liidese käitumist testvastustega, sealhulgas avaliku hoidla tõkestamist ja kirjutuskonflikti kordamist.
+- Tulemus: kood toetab privaatset hoidlat. Reaalseid külaliste andmeid ei kirjutatud. Kasutuselevõtuks on vaja privaatset hoidlat ja majutatud HTTPS-serverit.

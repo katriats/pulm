@@ -1,4 +1,5 @@
 import http from 'node:http';
+import { createGithubStore } from './github-store.mjs';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,7 @@ const digest = value => createHash('sha256').update(value).digest();
 
 export function createRsvpServer({
   dataFile = path.join(root, 'private-data', 'rsvps.json'),
+  store = null,
   adminToken = '',
   allowedOrigins = ['https://katriats.github.io', 'http://localhost:8000', 'http://127.0.0.1:8000']
 } = {}) {
@@ -24,7 +26,7 @@ export function createRsvpServer({
     res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
     res.end(JSON.stringify(body));
   };
-  const readRecords = async () => {
+  const readLocalRecords = async () => {
     try {
       const records = JSON.parse(await fs.readFile(dataFile, 'utf8'));
       if (!Array.isArray(records)) throw new Error('Vigane andmefail');
@@ -34,11 +36,14 @@ export function createRsvpServer({
       throw error;
     }
   };
+  const readRecords = () => store ? store.read() : readLocalRecords();
   const save = record => {
     const operation = writes.then(async () => {
-      const records = await readRecords();
+      const entry = { id: randomUUID(), ...record, receivedAt: new Date().toISOString() };
+      if (store) return store.append(entry);
+      const records = await readLocalRecords();
       if (records.some(item => item.requestId === record.requestId)) return;
-      records.push({ id: randomUUID(), ...record, receivedAt: new Date().toISOString() });
+      records.push(entry);
       await fs.mkdir(path.dirname(dataFile), { recursive: true, mode: 0o700 });
       const temporary = dataFile + '.' + randomUUID() + '.tmp';
       try {
@@ -130,9 +135,18 @@ export function createRsvpServer({
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  if (Boolean(process.env.RSVP_GITHUB_REPO) !== Boolean(process.env.RSVP_GITHUB_TOKEN)) {
+    console.error('Määra nii RSVP_GITHUB_REPO kui ka RSVP_GITHUB_TOKEN.');
+    process.exit(1);
+  }
   const options = {
     dataFile: process.env.RSVP_DATA_FILE ? path.resolve(process.env.RSVP_DATA_FILE) : undefined,
     adminToken: process.env.RSVP_ADMIN_TOKEN || '',
+    store: process.env.RSVP_GITHUB_REPO ? createGithubStore({
+      repo: process.env.RSVP_GITHUB_REPO,
+      token: process.env.RSVP_GITHUB_TOKEN,
+      branch: process.env.RSVP_GITHUB_BRANCH || 'rsvp-data'
+    }) : null,
     allowedOrigins: process.env.RSVP_ALLOWED_ORIGINS?.split(',').map(s => s.trim()).filter(Boolean)
   };
   if (options.adminToken.length < 32) {

@@ -40,14 +40,28 @@ $env:RSVP_ADMIN_TOKEN = (node -e "process.stdout.write(require('crypto').randomB
 node server/index.mjs
 ```
 
-Ava http://localhost:8000 ja salvesta proovivastus. Fail tekib esimese vastuse järel. Säilita administraatori võti turvaliselt, kui soovid hiljem eksportida. Testid käivituvad käsuga `node --test tests/rsvp.test.mjs`.
+Ava http://localhost:8000 ja salvesta proovivastus. Fail tekib esimese vastuse järel. Säilita administraatori võti turvaliselt, kui soovid hiljem eksportida. Testid käivituvad käsuga `node --test tests/*.test.mjs`.
+
+### GitHubi hoidla kasutamine
+
+Server toetab ka JSON-faili privaatses GitHubi hoidlas. Vastused kirjutatakse eraldi harusse `rsvp-data` faili `rsvps.json`. GitHub Pages peab jätkuvalt avaldama haru `main` kausta `/docs`.
+
+**Hoidla peab olema privaatne.** Kontrolli hoidla nähtavust enne kasutuselevõttu. Praegune `katriats/pulm` on avalik ja server keeldub sinna vastuseid kirjutamast. Hoidla avalikuks muutmine hiljem avaldaks ka vastuste ajaloo. Vajadusel kasuta eraldi privaatset hoidlat. GitHubi commit’ide ajaloost andmete lõplik eemaldamine nõuab eraldi puhastamist.
+
+Määra serveri salajastes keskkonnamuutujates
+
+- `RSVP_GITHUB_REPO` privaatse hoidla kujul `katriats/pulm`.
+- `RSVP_GITHUB_TOKEN` sellele hoidlale piiratud GitHubi võti õigusega **Contents: read and write**.
+- `RSVP_GITHUB_BRANCH` soovi korral andmeharu nimi, mis algab `rsvp-data`.
+
+Võti jääb serverisse. Seda ei lisata veebifailidesse ega GitHubi hoidlasse. Andmeharu luuakse esimese vastuse salvestamisel. Korraldaja saab vastused endiselt kaitstud ekspordist.
 
 ### Pagesiga ühendamine
 
-Majuta Node.js server HTTPS-i taga. Kasuta püsivat privaatset kettaruumi ja ühte serveriprotsessi. Määra serveris keskkonnamuutujad
+Majuta Node.js server HTTPS-i taga. Kohaliku faili kasutamisel on vaja püsivat privaatset kettaruumi. GitHubi salvestuse puhul määra ülaltoodud GitHubi muutujad. Kasuta ühte serveriprotsessi. Määra serveris keskkonnamuutujad
 
 - `RSVP_ADMIN_TOKEN` vähemalt 32 märgi pikkune juhuslik salajane võti.
-- `RSVP_DATA_FILE` JSON-faili absoluutne tee püsikettal väljaspool `docs` kausta.
+- `RSVP_DATA_FILE` kohaliku salvestuse korral JSON-faili absoluutne tee püsikettal väljaspool `docs` kausta.
 - `RSVP_ALLOWED_ORIGINS` komaga eraldatud lubatud päritolud, näiteks `https://katriats.github.io`.
 - `HOST` väärtusega `0.0.0.0` ja majutaja antud `PORT`, kui server kuulab majutaja võrgus.
 
