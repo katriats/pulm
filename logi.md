@@ -128,3 +128,11 @@
 - Muudatused: avalehe pealkiri ja brauseri pealkiri kasutavad nimesid. Päis kasutab initsiaale. Eemaldatud sissejuhatav silt ja uuendatud kalendrifaili pealkiri. Suure nime jaoks kohandatud kirjasuurust.
 - Kontrollid: The KNOTi näitelehel oli nimede ja kuupäeva päis. Kümme Node.js testi ning pealkirjade ja kalendrifaili kontroll õnnestusid.
 - Tulemus: muudatused on valmis Pagesis avaldamiseks.
+
+## 2026-12-21 — Sujuv kerimine
+
+- Issue: [#7](https://github.com/katriats/pulm/issues/7)
+- Eesmärk: muuta hiirerattaga kerimine sujuvaks.
+- Muudatused: lisatud kaadrite põhine kerimine, mis arvestab suunamuutusi ja lehe piire. Puuteplaadi väiksed sammud, vormid ja klaviatuur jäävad brauseri hallata. Vähendatud liikumise eelistusel animatsiooni ei kasutata.
+- Kontrollid: 13 Node.js testi läbisid kontrolli, sealhulgas kerimise sihtpunkti ja vähendatud liikumise testid. Kontrollitud git diff --check tulemust.
+- Tulemus: muudatus on valmis Pagesis avaldamiseks. Füüsilise hiirerattaga kerimist ei ole käsitsi kontrollitud.
