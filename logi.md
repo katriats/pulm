@@ -14,3 +14,11 @@
 - Muudatused: täpsustatud AGENTS.md juhiseid nii, et kontrollitud muudatused võib edaspidi üles laadida eraldi kinnitust ootamata.
 - Kontrollid: kontrollitud kohaliku ja kaug-hoidla seisu ning käivitatud git diff --cached --check enne täpsustust.
 - Tulemus: dokumendid on avaldamiseks kinnitatud.
+
+## 2026-12-21 — GitHub Pagesi ettevalmistus
+
+- Issue: [#2](https://github.com/katriats/pulm/issues/2)
+- Eesmärk: võimaldada pulmalehe avaldamist GitHub Pagesis.
+- Muudatused: lisatud docs/index.html eestikeelse avalehega ning README-sse avaldamisjuhis.
+- Kontrollid: kontrollitud HTML-i põhielemente ja käivitatud git diff --cached --check. Hoidla on privaatne ning praegusel kontol puudub administraatoriõigus.
+- Tulemus: failid on avaldamiseks valmis. Pagesi seadistus ja avaliku aadressi kontroll on veel ees.
