@@ -1,0 +1,20 @@
+name: Pulmakutse vastuse salvestamine
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+
+jobs:
+  save:
+    if: startsWith(github.event.issue.title, '[Pulmakutse RSVP]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node scripts/save-public-rsvp.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

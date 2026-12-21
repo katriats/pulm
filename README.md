@@ -1,83 +1,39 @@
 # Pulm
 
-Pulma ja pulmakutsete teemaline veebilehe projekt.
+Eestikeelne pulmakutse 2. juuli 2027 pulmapeole.
 
-## Projekti seis
+[Vaata pulmakutset](https://katriats.github.io/pulm/)
 
-Pulmakutse on avaldatud GitHub Pagesis. Vastuste salvestamiseks on lisatud eraldi Node.js server.
+## Projekti failid
 
-## Dokumentatsioon
+- `docs/` sisaldab GitHub Pagesis avaldatavat lehte.
+- `scripts/save-public-rsvp.mjs` salvestab GitHubi kaudu kinnitatud vastused.
+- `.github/workflows/save-rsvp.yml` käivitab salvestamise uue vastuse-issue korral.
+- [AGENTS.md](AGENTS.md) kirjeldab töökorraldust ja [logi.md](logi.md) arendustegevusi.
 
-- [AGENTS.md](AGENTS.md) kirjeldab arenduse töökorraldust, GitHubi issue’de ja harude kasutamist.
-- [logi.md](logi.md) sisaldab arendustegevuste ja kontrollide ajalugu.
+## Vastamine GitHubi kaudu
+
+Külaline sisestab nime ja osalemisvaliku, nõustub avaldamisega ning jätkab GitHubis. GitHubi kontoga külaline peab seal vajutama **Submit new issue**. Seejärel salvestab GitHub Actions vastuse haru `rsvp-data` faili `rsvps.json`.
+
+Nimi, osalemine ja GitHubi kasutajanimi on avalikud nii issue’s kui ka JSON-failis. Andmed jäävad GitHubi ajalukku. Vormi kaudu ei koguta toitumisandmeid ega vabateksti. Külaline saab sama kontoga uue vastuse esitada. JSON-failis jääb kehtima uusim vastus, varasemad jäävad ajalukku.
+
+GitHubi konto on vajalik. Korraldaja saab vastuseid vaadata [andmeharus](https://github.com/katriats/pulm/tree/rsvp-data), kui esimene vastus on salvestatud. Salvestuse tulemust näeb ka [Actionsi töövoogudes](https://github.com/katriats/pulm/actions/workflows/save-rsvp.yml).
+
+GitHub Actions peab olema lubatud ja töövoole peab olema lubatud hoidla sisu kirjutamine. Harukaitse võib salvestamist piirata. Pagesi allikas on `main` / `docs`. Vastuste haru ei kasutata Pagesi allikana.
 
 ## Arendamine
 
-Enne muudatusi loe tööjuhiseid ja tegevuslogi ning leia GitHubist seotud issue. Projekti ülesandeid saab jälgida [issue’de lehel](https://github.com/katriats/pulm/issues).
-## GitHub Pages
+Käivita testid Node.js abil
 
-Avaleht asub failis `docs/index.html`. GitHub Pagesi seadetes vali avaldamise allikaks **Deploy from a branch**, haruks `main` ja kaustaks `/docs`. Pärast muudatuste üleslaadimist avaldab GitHub lehe automaatselt.
-
-Eeldatav aadress on [katriats.github.io/pulm](https://katriats.github.io/pulm/). Privaatse hoidla puhul sõltub Pagesi kasutamine omaniku GitHubi paketist. Pagesi leht võib olla avalik ka privaatse hoidla korral, seega ära lisa avaldatavasse kausta tundlikke andmeid.
-
-## Pulmakutse veebileht
-
-- `docs/index.html` sisaldab kutset ja peo üksikasju.
-- `docs/style.css` kujundab lehe ning kohandab paigutuse väikestele ekraanidele.
-- `docs/kutse-rsvp-v1.js` saadab vastuse seadistatud serverisse. Serveri aadressita saab vastuse korraldajale kopeerida.
-- `docs/pulmapidu.ics` võimaldab lisada peo kalendrisse.
-
-## Vastuste salvestamine
-
-GitHub Pages avaldab staatilisi faile. Vastuste salvestamiseks käivita eraldi Node.js server. Vastused asuvad serveri privaatses failis `private-data/rsvps.json` ja neid ei lisata GitHubi ega veebikausta.
-
-### Kohalik katse
-
-Käivita hoidla juurkaustas PowerShellis
-
-```powershell
-$env:RSVP_ADMIN_TOKEN = (node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))")
-node server/index.mjs
+```sh
+node --test tests/*.test.mjs
 ```
 
-Ava http://localhost:8000 ja salvesta proovivastus. Fail tekib esimese vastuse järel. Säilita administraatori võti turvaliselt, kui soovid hiljem eksportida. Testid käivituvad käsuga `node --test tests/*.test.mjs`.
+Lehe kohalikuks eelvaateks käivita `python -m http.server 8000 --directory docs`. GitHubi kaudu vastamine suunab GitHubi issue vormi.
 
-### GitHubi hoidla kasutamine
-
-Server toetab ka JSON-faili privaatses GitHubi hoidlas. Vastused kirjutatakse eraldi harusse `rsvp-data` faili `rsvps.json`. GitHub Pages peab jätkuvalt avaldama haru `main` kausta `/docs`.
-
-**Hoidla peab olema privaatne.** Kontrolli hoidla nähtavust enne kasutuselevõttu. Praegune `katriats/pulm` on avalik ja server keeldub sinna vastuseid kirjutamast. Hoidla avalikuks muutmine hiljem avaldaks ka vastuste ajaloo. Vajadusel kasuta eraldi privaatset hoidlat. GitHubi commit’ide ajaloost andmete lõplik eemaldamine nõuab eraldi puhastamist.
-
-Määra serveri salajastes keskkonnamuutujates
-
-- `RSVP_GITHUB_REPO` privaatse hoidla kujul `katriats/pulm`.
-- `RSVP_GITHUB_TOKEN` sellele hoidlale piiratud GitHubi võti õigusega **Contents: read and write**.
-- `RSVP_GITHUB_BRANCH` soovi korral andmeharu nimi, mis algab `rsvp-data`.
-
-Võti jääb serverisse. Seda ei lisata veebifailidesse ega GitHubi hoidlasse. Andmeharu luuakse esimese vastuse salvestamisel. Korraldaja saab vastused endiselt kaitstud ekspordist.
-
-### Pagesiga ühendamine
-
-Majuta Node.js server HTTPS-i taga. Kohaliku faili kasutamisel on vaja püsivat privaatset kettaruumi. GitHubi salvestuse puhul määra ülaltoodud GitHubi muutujad. Kasuta ühte serveriprotsessi. Määra serveris keskkonnamuutujad
-
-- `RSVP_ADMIN_TOKEN` vähemalt 32 märgi pikkune juhuslik salajane võti.
-- `RSVP_DATA_FILE` kohaliku salvestuse korral JSON-faili absoluutne tee püsikettal väljaspool `docs` kausta.
-- `RSVP_ALLOWED_ORIGINS` komaga eraldatud lubatud päritolud, näiteks `https://katriats.github.io`.
-- `HOST` väärtusega `0.0.0.0` ja majutaja antud `PORT`, kui server kuulab majutaja võrgus.
-
-Käivita `node server/index.mjs`. Määra failis `docs/rsvp-config.js` väärtuseks serveri täielik HTTPS-aadress koos teega `/api/rsvps`. Tühi väärtus jätab Pagesis kasutusele vastuse kopeerimise võimaluse. Salajast võtit sinna ei lisata.
-
-### Vastuste eksport
-
-Korraldaja saab serverist vastused alla laadida võtmega. Näiteks PowerShellis, kui `RSVP_ADMIN_TOKEN` on turvaliselt keskkonnamuutujas
-
-```powershell
-Invoke-WebRequest -Uri 'https://SERVERI-AADRESS/api/rsvps' -Headers @{ Authorization = "Bearer $env:RSVP_ADMIN_TOKEN" } -OutFile 'rsvps.json'
-```
-
-Hoia eksport privaatsena. Piira ligipääsu serveri kettale ja varukoopiatele ning kustuta külaliste andmed pärast nende kasutamise lõppu. Ära lisa vastuseid GitHubi. Märkuse väli on vabatahtlik ja võib sisaldada tundlikku infot.
+Varasem eraldi Node.js salvestusserver asub kaustas `server/` ja toetab kohalikku JSON-faili või privaatset GitHubi hoidlat. Avalik Pagesi vorm kasutab GitHub Issues ja Actions lahendust.
 
 ### Kujunduse lähteallikad
 
-- [Joy: Botanical Wedding Invitations](https://withjoy.com/blog/botanical-wedding-invitations/) — botaanilised motiivid.
-- [10Web: Wedding Website Examples](https://10web.io/blog/wedding-websites/) — praktilise info ja vastamise nähtavus.
+- [Joy: Botanical Wedding Invitations](https://withjoy.com/blog/botanical-wedding-invitations/)
+- [10Web: Wedding Website Examples](https://10web.io/blog/wedding-websites/)

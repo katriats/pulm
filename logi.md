@@ -80,3 +80,11 @@
 - Muudatused: lisatud GitHubi salvestusliides, eraldi andmeharu ja privaatse hoidla kontroll. Server kasutab salajast võtit. README kirjeldab seadistamist.
 - Kontrollid: GitHub näitas, et katriats/pulm on avalik. Automaattestid kontrollisid kohaliku faili salvestust ja GitHubi liidese käitumist testvastustega, sealhulgas avaliku hoidla tõkestamist ja kirjutuskonflikti kordamist.
 - Tulemus: kood toetab privaatset hoidlat. Reaalseid külaliste andmeid ei kirjutatud. Kasutuselevõtuks on vaja privaatset hoidlat ja majutatud HTTPS-serverit.
+
+## 2026-12-21 — Avalik RSVP GitHub Actionsiga
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: kasutada kasutaja nõusolekul sama avalikku hoidlat ilma eraldi serverita.
+- Muudatused: vorm suunab nõusoleku järel GitHubi eeltäidetud issue juurde. Actions salvestab kinnitatud vastused haru rsvp-data faili rsvps.json. Vorm ei kogu vabateksti. README kirjeldab avalikkust ja GitHubi konto vajadust.
+- Kontrollid: viis Node’i testi läbisid sisendi, korduste, salvestuskonflikti ja varasema serverilahenduse kontrollid. Kontrollitud JavaScripti süntaksit ning git diff --check tulemust.
+- Tulemus: lahendus on avaldamiseks valmis. Esimese päris vastuse järel tuleb kontrollida Actionsi töövoo edukust ja andmefaili.
