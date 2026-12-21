@@ -30,3 +30,5 @@
 - Muudatused: proovitud GitHubi API kaudu määrata allikaks main-haru docs-kaust.
 - Kontrollid: API tagastas seadistamisel ja lugemisel HTTP 404. Kasutaja õiguste kontroll näitas, et praegusel kontol puudub hoidla administraatoriõigus.
 - Tulemus: Pagesi aktiveerimine jäi pooleli. Hoidla administraator peab seadetes valima Settings → Pages → Deploy from a branch → main → /docs. Avaliku lehe kontroll tuleb teha pärast aktiveerimist.
+
+- Avaliku aadressi kontroll: https://katriats.github.io/pulm/ tagastas HTTP 404. Pages ei ole veel kättesaadav.
