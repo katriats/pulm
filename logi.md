@@ -56,3 +56,11 @@
 - Muudatused: uus pilt on avalehe põhillustratsioon. Pildiraam näitab tervet pilti ja kohandub ekraani laiusega. Varasem lilleillustratsioon kaunistab peoinfo jaotise pealkirja.
 - Kontrollid: kontrollitud pildi mõõtmeid, brauseris avalehe paigutust ning pildi ja stiilide laadimist. Käivitatud git diff --check.
 - Tulemus: maja ja paar on eelvaates tervikuna nähtavad.
+
+## 2026-12-21 — Pulmakutse pildi kuvamise parandus
+
+- Issue: [#5](https://github.com/katriats/pulm/issues/5)
+- Eesmärk: parandada kasutaja brauseris puuduvat akvarelli ja vana pildiraami.
+- Muudatused: lisatud uue nimega stiilifail ja väiksem JPEG-pilt. Avaleht viitab uutele failidele, et vältida vanade vahemälukoopiate kasutamist. Vana stiiliaadress suunab uuele stiilile.
+- Kontrollid: varasem avalik pildifail vastas HTTP 200 ja avalik CSS sisaldas uut raami. JPEG-faili suurus on ligikaudu 0,6 MB. Käivitatud git diff --check.
+- Tulemus: muudatused on valmis avaldamiseks. Avalikku lehte tuleb pärast avaldamist kontrollida.
