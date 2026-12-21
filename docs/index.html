@@ -3,35 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pulm</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      color: #423638;
-      background: #f7f1ed;
-      font-family: Georgia, serif;
-    }
-    main {
-      width: min(100%, 42rem);
-      padding: clamp(2rem, 7vw, 5rem);
-      text-align: center;
-      background: #fffaf7;
-      border: 1px solid #d9c4bb;
-      border-radius: 1rem;
-    }
-    h1 { margin: 0 0 1rem; font-size: clamp(3rem, 10vw, 5rem); font-weight: normal; }
-    p { margin: 0; font-size: 1.2rem; line-height: 1.6; }
-  </style>
+  <meta name="theme-color" content="#f8f3e9">
+  <title>Pulmapidu · 2. juuli 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="kutse.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>Pulm</h1>
-    <p>Siia tulevad pulmainfo ja pulmakutsed.</p>
+  <a class="skip" href="#sisu">Liigu sisu juurde</a>
+  <header class="header">
+    <a class="brand" href="#kutse" aria-label="Pulmakutse avaleht">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="21" r="10"/><circle cx="26" cy="21" r="10"/><path d="M21 7v5m-3-3 3-3 3 3"/></g></svg>
+      <span>Pulmakutse</span>
+    </a>
+    <nav aria-label="Põhinavigatsioon">
+      <a href="#kutse">Kutse</a>
+      <a href="#info">Peo info</a>
+      <a href="#asukoht">Asukoht</a>
+    </nav>
+    <button class="header-link" type="button" data-rsvp>Anna tulekust teada <span aria-hidden="true">↗</span></button>
+  </header>
+  <main id="sisu">
+    <section class="hero" id="kutse" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="line"></span> Suvine pulmakutse</div>
+        <h1 id="title">Pulmapidu</h1>
+        <p class="welcome">Oled südamest oodatud!</p>
+        <div class="date-block">
+          <span class="date-mark" aria-hidden="true">✳</span>
+          <div><time datetime="2027-07-02T16:00:00+03:00">2. juuli 2027</time><p>Reede · kell 16:00</p></div>
+        </div>
+        <div class="actions">
+          <button class="button" type="button" data-rsvp>Anna tulekust teada <span aria-hidden="true">→</span></button>
+          <a class="calendar-link" href="pulmapidu.ics" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg> Lisa kalendrisse</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-frame"><img src="assets/suveoied.png" alt="Akvarellillustratsioon roosadest ja kreemikatest suveroosidest" width="1024" height="1536"></div>
+        <span class="art-caption" aria-hidden="true">SUVI · 2027</span>
+      </div>
+    </section>
+    <section class="info" id="info" aria-labelledby="info-title">
+      <div class="section-heading"><span class="eyebrow"><span class="line"></span> Külalisele</span><h2 id="info-title">Peo üksikasjad</h2></div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="8" width="22" height="19" rx="2"/><path d="M10 5v6m12-6v6M5 14h22m-15 6h8"/></svg></span>
+          <h3>Millal?</h3><p>2. juuli 2027<br>kell 16:00</p>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 28s9-9 9-16a9 9 0 1 0-18 0c0 7 9 16 9 16Z"/><circle cx="16" cy="12" r="3"/></svg></span>
+          <h3>Kus?</h3><p>Side 25, Luige<br>Kiili vald, Harjumaa</p>
+          <a href="#asukoht">Vaata asukohta <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m11 5-7 5 4 7 4-2v12h8V15l4 2 4-7-7-5c-1 5-9 5-10 0Z"/></svg></span>
+          <h3>Riietus</h3><p>Suvine pidulik</p>
+        </article>
+      </div>
+      <p class="note"><span aria-hidden="true">✳</span> Palume seekord tulla ilma lasteta. Aitäh mõistva suhtumise eest!</p>
+    </section>
+    <section class="location" id="asukoht" aria-labelledby="location-title">
+      <div><span class="eyebrow"><span class="line"></span> Teekond peole</span><h2 id="location-title">Kohtumispaik</h2><p>Side 25, Luige, Kiili vald, Harjumaa</p></div>
+      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Side+25%2C+Luige%2C+Kiili+vald%2C+Harjumaa" target="_blank" rel="noopener noreferrer">Ava kaardil <span aria-hidden="true">↗</span></a>
+    </section>
   </main>
+  <footer>Ootame sind! <span aria-hidden="true">✳</span> 02.07.2027</footer>
+  <dialog id="rsvp-dialog" aria-labelledby="rsvp-title">
+    <form id="rsvp-form">
+      <button class="close" type="button" aria-label="Sulge">×</button>
+      <span class="eyebrow"><span class="line"></span> Vastus kutsele</span>
+      <h2 id="rsvp-title">Kas tuled?</h2>
+      <p>Koosta vastus ja saada see pulma korraldajale oma tavapärase suhtluskanali kaudu.</p>
+      <label for="guest-name">Sinu nimi</label>
+      <input id="guest-name" name="name" required maxlength="100" autocomplete="name">
+      <label for="attendance">Osalemine</label>
+      <select id="attendance" name="attendance" required>
+        <option value="">Vali vastus</option>
+        <option value="yes">Tulen peole</option>
+        <option value="no">Seekord ei saa tulla</option>
+      </select>
+      <label for="diet">Toitumissoovid või muu märkus (soovi korral)</label>
+      <textarea id="diet" name="note" rows="2" maxlength="500"></textarea>
+      <button class="button" type="submit">Koosta vastus <span aria-hidden="true">→</span></button>
+      <div id="reply" hidden>
+        <label for="reply-text">Kopeeri ja saada korraldajale</label>
+        <textarea id="reply-text" rows="4" readonly></textarea>
+        <button class="button" type="button" id="copy-reply">Kopeeri vastus</button>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

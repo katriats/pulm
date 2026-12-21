@@ -32,3 +32,11 @@
 - Tulemus: Pagesi aktiveerimine jäi pooleli. Hoidla administraator peab seadetes valima Settings → Pages → Deploy from a branch → main → /docs. Avaliku lehe kontroll tuleb teha pärast aktiveerimist.
 
 - Avaliku aadressi kontroll: https://katriats.github.io/pulm/ tagastas HTTP 404. Pages ei ole veel kättesaadav.
+
+## 2026-12-21 — Esimene pulmakutse veebileht
+
+- Issue: [#3](https://github.com/katriats/pulm/issues/3)
+- Eesmärk: luua eestikeelne pulmakutse antud peoinfo põhjal.
+- Muudatused: loodud botaanilise akvarelliga kohanduv avaleht, peo info, kaardilink, kalendrifail ja vastuse kopeerimise vorm. README-sse lisatud kasutusjuhis ja kujunduse lähteallikad.
+- Kontrollid: uuritud pulmakutsete veebinäiteid, kontrollitud brauseris avalehe kujundust ja vastuse koostamist. Kontrollitud JavaScripti süntaksit, failiviiteid, ankruid, kuupäeva ja kalendriaega ning git diff --check tulemust.
+- Tulemus: leht on avaldamiseks valmis. Vastus kopeeritakse korraldajale saatmiseks; automaatset vastuvõttu pole seadistatud. Avalik Pagesi aadress sõltub issue #2 aktiveerimisest.
