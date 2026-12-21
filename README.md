@@ -13,7 +13,7 @@ Eestikeelne pulmakutse 2. juuli 2027 pulmapeole.
 
 ## Vastamine kontota
 
-Külaline sisestab nime, soovi korral kaaslase nime ja osalemisvaliku. GitHubi ega muud kontot pole vaja. Vastus salvestub vastuvõtuteenuses kohe. GitHub Actions kopeerib vastused ligikaudu iga 15 minuti järel haru `rsvp-data` faili `rsvps.json`. Käsitsi saab sünkroonida [Actionsi töövoost](https://github.com/katriats/pulm/actions/workflows/sync-rsvps.yml).
+Külaline sisestab nime, soovi korral kaaslase nime ja osalemisvaliku. GitHubi ega muud kontot pole vaja. Vastus salvestub vastuvõtuteenuses kohe. Vastuvõtuteenus proovib iga vastuse järel kohe uuendada haru `rsvp-data` faili `rsvps.json`. GitHub Actions sünkroonib vastused ligikaudu iga 15 minuti järel varuvariandina. Käsitsi saab sünkroonida [Actionsi töövoost](https://github.com/katriats/pulm/actions/workflows/sync-rsvps.yml).
 
 Nimed ja osalemine on avalikud nii vastuvõtuteenuse ekspordis kui ka GitHubis. GitHubi ajalukku jõudnud andmed võivad jääda kättesaadavaks ka pärast muutmist. Vorm ei küsi toitumisandmeid ega vabateksti. Korduskatse kasutab sama vastuse tunnust. Uus eraldi vastus saab uue tunnuse.
 
@@ -21,7 +21,7 @@ Teenuse aadress on `https://pulm-rsvp-2027.stoutdart257.chatgpt.site`. Teenus ka
 
 ## Avaldamine ja kontroll
 
-Pagesi allikas on `main` / `docs`. Sünkroonimise töövoog vajab GitHub Actionsi õigust kirjutada hoidla sisu. Andmeharu ei kasutata Pagesi allikana.
+Pagesi allikas on `main` / `docs`. Vastuvõtuteenus kasutab salajast seadistust `GITHUB_RSVP_TOKEN` GitHubi faili uuendamiseks. Token vajab hoidla sisu kirjutusõigust. Aegumisel tuleb token teenuses uuendada. Sünkroonimise töövoog vajab GitHub Actionsi õigust kirjutada hoidla sisu. Andmeharu ei kasutata Pagesi allikana.
 
 Testid käivita Node.js abil
 

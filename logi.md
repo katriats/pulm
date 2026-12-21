@@ -112,3 +112,11 @@
 - Muudatused: vorm saadab kaaslase nime vastuvõtuteenusele. D1 migratsioon lisab valikulise veeru ning GitHubi sünkroonimine säilitab nime JSON-failis. README kirjeldab uut välja ja andmete avalikkust.
 - Kontrollid: kaheksa Node.js testi ja vormiskripti süntaksikontroll õnnestusid. Teenuse ehitus ja avaldamine õnnestusid ning avalik eksport vastas edukalt.
 - Tulemus: Pagesi muudatus on valmis üleslaadimiseks. Päris kaaslase nimega vastuse saatmist tootmiskeskkonnas ei katsetatud.
+
+## 2026-12-21 — Vastuste kohene GitHubi salvestamine
+
+- Issue: [#6](https://github.com/katriats/pulm/issues/6)
+- Eesmärk: uuendada rsvps.json faili kohe vastuse esitamisel.
+- Muudatused: vastuvõtuteenus kirjutab vastuse rsvp-data harusse piiratud tokeniga. Konflikti korral korratakse päringut. Ajastatud sünkroonimine jääb varuks ja vorm teatab viivitusest. Token lisati Sitesi salajasse seadistusse.
+- Kontrollid: kümme Node.js testi ja vormiskripti süntaksikontroll õnnestusid. Teenuse ehitus ja avaldamine õnnestusid. Tokeniga kontrolliti GitHubi faili lugemist ning sama sisu Git blob’i kirjutamist.
+- Tulemus: Pagesi muudatus on valmis üleslaadimiseks. Tervet päris külalise vastuse saatmist ei katsetatud. Token tuleb enne aegumist uuendada.
