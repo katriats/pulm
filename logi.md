@@ -256,3 +256,11 @@
 - Muudatused: eemaldasin kohtumispaiga jaotise ja jaluse tervituse. Tõstsin nupud jaotise asemele. Peo info aadressilingi suunasin otse kaardile.
 - Kontrollid: vaatasin HTML-i ja stiilid üle. Git diff --check õnnestus ja kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Peo praktiline info
+
+- Issue: [#22](https://github.com/katriats/pulm/issues/22)
+- Eesmärk: lisada kingituse, parkimise ja vastamise tähtaja info.
+- Muudatused: lisasin kolm infokaarti. Vastamise tähtajaks märkisin 2. mai 2027, kaks kuud enne pidu.
+- Kontrollid: git diff --check õnnestus ja kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
