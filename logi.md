@@ -208,3 +208,11 @@
 - Muudatused: eemaldasin logo, menüü ja ülemise osalemisnupu. Kutse osalemisnupp jäi alles. Uuendasin kujundusfaili ja eemaldasin menüüriba stiilid.
 - Kontrollid: HTML-i kontroll kinnitas menüüriba puudumise ja osalemisnupu olemasolu. Kõik 22 automaattesti läbisid ning git diff --check õnnestus.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Tervituse kirjakujundus
+
+- Issue: [#16](https://github.com/katriats/pulm/issues/16)
+- Eesmärk: kuvada tervitus musta püstkirjaga.
+- Muudatused: muutsin tervituse värvi mustaks ja kirja püstiseks. Uuendasin kujundusfaili viite.
+- Kontrollid: kontrollisin tervituse CSS-i väärtusi. Kõik 22 automaattesti läbisid ja git diff --check õnnestus.
+- Tulemus: muudatus on valmis avaldamiseks.
