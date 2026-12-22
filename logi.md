@@ -200,3 +200,11 @@
 - Muudatused: lisasin Google Apps Scripti vahendaja, teenuse ühenduse ja seadistusjuhise. Teavitus käivitub ainult uue tulekuga vastuse salvestamisel. Saatmise tõrge jätab vastuse alles.
 - Kontrollid: 22 automaattesti läbisid, TypeScripti kontroll õnnestus. Google’i vahendaja autentimist ja kordustõket kontrollisin simulatsiooniga.
 - Tulemus: ühendus vajab Google Apps Scripti veebirakenduse avaldamist ning salajaste keskkonnamuutujate seadistamist. Tegelikku e-kirja pole saadetud.
+
+## 2026-12-21 — Ülemise menüüriba eemaldamine
+
+- Issue: [#15](https://github.com/katriats/pulm/issues/15)
+- Eesmärk: alustada avalehte kohe kutse sisuga.
+- Muudatused: eemaldasin logo, menüü ja ülemise osalemisnupu. Kutse osalemisnupp jäi alles. Uuendasin kujundusfaili ja eemaldasin menüüriba stiilid.
+- Kontrollid: HTML-i kontroll kinnitas menüüriba puudumise ja osalemisnupu olemasolu. Kõik 22 automaattesti läbisid ning git diff --check õnnestus.
+- Tulemus: muudatus on valmis avaldamiseks.
