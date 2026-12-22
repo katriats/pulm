@@ -280,3 +280,11 @@
 - Muudatused: tõstsin lasteta peo teate infokaartide alla. Parkimise juhis ja vastamise tähtaeg asuvad lühidalt vastamisnupu juures. Kingituse info säilis.
 - Kontrollid: kontrollisin HTML-i järjekorda ja stiile. Git diff --check õnnestus ning kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Parkimisinfo tagasiviimine
+
+- Issue: [#24](https://github.com/katriats/pulm/issues/24)
+- Eesmärk: viia parkimisinfo tagasi peo üksikasjade juurde.
+- Muudatused: tõstsin parkimisinfo Kingituse kõrvale ja kohandasin kaartide paigutust. Vastamise tähtaeg jäi nupu juurde.
+- Kontrollid: kontrollisin HTML-i järjekorda ja stiile. Git diff --check õnnestus ning kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
