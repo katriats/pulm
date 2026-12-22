@@ -216,3 +216,11 @@
 - Muudatused: muutsin tervituse värvi mustaks ja kirja püstiseks. Uuendasin kujundusfaili viite.
 - Kontrollid: kontrollisin tervituse CSS-i väärtusi. Kõik 22 automaattesti läbisid ja git diff --check õnnestus.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Tärnisümbolite eemaldamine
+
+- Issue: [#17](https://github.com/katriats/pulm/issues/17)
+- Eesmärk: eemaldada avalehe dekoratiivsed tärnisümbolid.
+- Muudatused: eemaldasin tärnid kuupäeva, lasteta peo teate ja jaluse juurest. Jaluses kasutasin kuupäeva eraldamiseks punkti. Eemaldasin kasutamata stiilid.
+- Kontrollid: HTML-i muudatuste ülevaatus ja git diff --check õnnestusid. Kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
