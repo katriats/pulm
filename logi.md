@@ -296,3 +296,11 @@
 - Muudatused: lisasin Google Apps Scripti variandi, mis kontrollib avalikku eksporti iga viie minuti järel, jätab esimesel käivitusel vanad vastused vahele ja kordab ebaõnnestunud saatmist. Lisasin seadistusjuhendi ja testid. Lõin Google’i kontol tühja projekti, skripti sisestamine jäi brauseri profiilide ligipääsupiirangu tõttu pooleli.
 - Kontrollid: kõik 26 automaattesti läbisid ja git diff --check õnnestus.
 - Tulemus: kood on valmis. Järgmisena tuleb kood ja manifest Google’i projekti kopeerida ning käivitada installNotifications ja kinnitada Google’i õigused. Tegelikku kirja saatmist pole kontrollitud.
+
+## 2026-12-22 — Gmaili ühenduse seadistamine Sitesis
+
+- Issue: [#14](https://github.com/katriats/pulm/issues/14)
+- Eesmärk: ühendada Google Apps Scripti veebirakendus uute osalemiskinnituste teavitustega.
+- Muudatused: lisasin Sitesi salajastesse seadistustesse veebirakenduse URL-i ja uue juhusliku ühise saladuse. Avaldasin olemasoleva teenuse versiooni uuesti. Saladus asub kopeerimiseks kohalikus piiratud õigustega failis väljaspool hoidlat.
+- Kontrollid: Google’i aadress vastas tühjale päringule eitava JSON-vastusega. Sitesi avaldamine õnnestus ja mõlemad muutujad on seadistatud.
+- Tulemus: Google’i projekti RSVP_RELAY_SECRET tuleb asendada sama kohaliku faili sisuga. Seejärel tuleb kontrollida tegelikku kirja saatmist.
