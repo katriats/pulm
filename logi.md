@@ -232,3 +232,11 @@
 - Muudatused: eemaldasin ülaosast kuupäevaploki ja eraldusjoone ning kasutamata stiilid. Peo üksikasjade aeg ja kalendrilingid säilisid.
 - Kontrollid: HTML-i kontroll kinnitas muudatuse ulatuse. Kõik 22 automaattesti läbisid ning git diff --check õnnestus.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Vastamise nuppude viimine jalusesse
+
+- Issue: [#19](https://github.com/katriats/pulm/issues/19)
+- Eesmärk: viia osalemise ja kalendrisse lisamise nupud lehe lõppu.
+- Muudatused: tõstsin mõlemad nupud kutse ülaosast jalusesse ja joondasin need keskele. Vormiga seotud atribuut ja kalendrilingi fail säilisid.
+- Kontrollid: HTML-i muudatuste ülevaatus ja git diff --check õnnestusid. Kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
