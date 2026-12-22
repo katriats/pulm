@@ -264,3 +264,11 @@
 - Muudatused: lisasin kolm infokaarti. Vastamise tähtajaks märkisin 2. mai 2027, kaks kuud enne pidu.
 - Kontrollid: git diff --check õnnestus ja kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Lasteta peo teate asukoht
+
+- Issue: [#23](https://github.com/katriats/pulm/issues/23)
+- Eesmärk: kuvada lasteta peo teade peo üksikasjade pealkirja all.
+- Muudatused: tõstsin teate pealkirja ja infokaartide vahele ning kohandasin vahesid.
+- Kontrollid: kontrollisin teksti asukohta HTML-is. Git diff --check ja 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
