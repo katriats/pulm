@@ -224,3 +224,11 @@
 - Muudatused: eemaldasin tärnid kuupäeva, lasteta peo teate ja jaluse juurest. Jaluses kasutasin kuupäeva eraldamiseks punkti. Eemaldasin kasutamata stiilid.
 - Kontrollid: HTML-i muudatuste ülevaatus ja git diff --check õnnestusid. Kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Kuupäeva eemaldamine kutse ülaosast
+
+- Issue: [#18](https://github.com/katriats/pulm/issues/18)
+- Eesmärk: eemaldada tervituse alt korduv kuupäev ja kellaaeg.
+- Muudatused: eemaldasin ülaosast kuupäevaploki ja eraldusjoone ning kasutamata stiilid. Peo üksikasjade aeg ja kalendrilingid säilisid.
+- Kontrollid: HTML-i kontroll kinnitas muudatuse ulatuse. Kõik 22 automaattesti läbisid ning git diff --check õnnestus.
+- Tulemus: muudatus on valmis avaldamiseks.
