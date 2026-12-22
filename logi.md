@@ -304,3 +304,11 @@
 - Muudatused: lisasin Sitesi salajastesse seadistustesse veebirakenduse URL-i ja uue juhusliku ühise saladuse. Avaldasin olemasoleva teenuse versiooni uuesti. Saladus asub kopeerimiseks kohalikus piiratud õigustega failis väljaspool hoidlat.
 - Kontrollid: Google’i aadress vastas tühjale päringule eitava JSON-vastusega. Sitesi avaldamine õnnestus ja mõlemad muutujad on seadistatud.
 - Tulemus: Google’i projekti RSVP_RELAY_SECRET tuleb asendada sama kohaliku faili sisuga. Seejärel tuleb kontrollida tegelikku kirja saatmist.
+
+## 2026-12-22 — Gmaili ühenduse kontroll
+
+- Issue: [#14](https://github.com/katriats/pulm/issues/14)
+- Eesmärk: kontrollida Google Apps Scripti teavituse saatmist pärast saladuse ühtlustamist.
+- Muudatused: rakenduskoodi ei muutnud.
+- Kontrollid: saatsin veebirakendusele ühe testpäringu ja sama päringu korduse. Mõlemad vastasid edukalt. Test ei loonud külalise kirjet.
+- Tulemus: Google kinnitas saatmise. Saaja postkasti jõudmist ja päris vormist algavat tervet töövoogu pole veel kontrollitud.
