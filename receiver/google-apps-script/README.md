@@ -1,5 +1,9 @@
 # E-posti teavituste seadistamine
 
+Gmaili konto jaoks on lihtsam ajastatud variant kaustas [polling](polling/README.md). See ei vaja avalikku veebirakendust ega saladust.
+
+## Veebirakenduse kaudu saatmine
+
 Google Apps Script saadab teated seadistaja Google'i konto kaudu. Google'i saatmispiirangud kehtivad.
 
 1. Ava https://script.google.com/ ja loo uus projekt. Kopeeri faili Code.gs sisu projekti.

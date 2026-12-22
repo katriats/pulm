@@ -288,3 +288,11 @@
 - Muudatused: tõstsin parkimisinfo Kingituse kõrvale ja kohandasin kaartide paigutust. Vastamise tähtaeg jäi nupu juurde.
 - Kontrollid: kontrollisin HTML-i järjekorda ja stiile. Git diff --check õnnestus ning kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Gmaili ajastatud teavitused
+
+- Issue: [#14](https://github.com/katriats/pulm/issues/14)
+- Eesmärk: valmistada ette Gmaili kaudu saadetavad osalemisteavitused.
+- Muudatused: lisasin Google Apps Scripti variandi, mis kontrollib avalikku eksporti iga viie minuti järel, jätab esimesel käivitusel vanad vastused vahele ja kordab ebaõnnestunud saatmist. Lisasin seadistusjuhendi ja testid. Lõin Google’i kontol tühja projekti, skripti sisestamine jäi brauseri profiilide ligipääsupiirangu tõttu pooleli.
+- Kontrollid: kõik 26 automaattesti läbisid ja git diff --check õnnestus.
+- Tulemus: kood on valmis. Järgmisena tuleb kood ja manifest Google’i projekti kopeerida ning käivitada installNotifications ja kinnitada Google’i õigused. Tegelikku kirja saatmist pole kontrollitud.
