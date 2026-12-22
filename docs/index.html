@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f3e9">
   <title>Katri & Ats · 2. juuli 2027</title>
-  <link rel="stylesheet" href="kutse-v13.css">
+  <link rel="stylesheet" href="kutse-v14.css">
   <script src="kutse-kontota-v4.js" defer></script>
   <script type="module" src="kerimine-v1.mjs"></script>
   <script type="module" src="parallaks-v1.mjs"></script>
@@ -33,7 +33,7 @@
         <article class="card">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 28s9-9 9-16a9 9 0 1 0-18 0c0 7 9 16 9 16Z"/><circle cx="16" cy="12" r="3"/></svg></span>
           <h3>Kus?</h3><p>Side tn 25, Luige, Harju maakond</p>
-          <a href="#asukoht">Vaata asukohta <span aria-hidden="true">→</span></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Side+tn+25%2C+Luige%2C+Harju+maakond" target="_blank" rel="noopener noreferrer">Vaata asukohta <span aria-hidden="true">→</span></a>
         </article>
         <article class="card">
           <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m11 5-7 5 4 7 4-2v12h8V15l4 2 4-7-7-5c-1 5-9 5-10 0Z"/></svg></span>
@@ -42,17 +42,14 @@
       </div>
       <p class="note">Palume seekord tulla ilma lasteta. Aitäh mõistva suhtumise eest!</p>
     </section>
-    <section class="location" id="asukoht" aria-labelledby="location-title">
-      <div><span class="eyebrow"><span class="line"></span> Teekond peole</span><h2 id="location-title">Kohtumispaik</h2><p>Side tn 25, Luige, Harju maakond</p></div>
-      <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Side+tn+25%2C+Luige%2C+Harju+maakond" target="_blank" rel="noopener noreferrer">Ava kaardil <span aria-hidden="true">↗</span></a>
-    </section>
+    <div class="closing-actions">
+      <div class="actions">
+        <button class="button" type="button" data-rsvp>Anna tulekust teada <span aria-hidden="true">→</span></button>
+        <a class="calendar-link" href="katri-ja-ats.ics" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg> Lisa kalendrisse</a>
+      </div>
+    </div>
   </main>
   <footer>
-    <p>Ootame sind! · 02.07.2027</p>
-    <div class="actions">
-      <button class="button" type="button" data-rsvp>Anna tulekust teada <span aria-hidden="true">→</span></button>
-      <a class="calendar-link" href="katri-ja-ats.ics" download><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h6"/></svg> Lisa kalendrisse</a>
-    </div>
     <a class="admin-link" href="https://pulm-rsvp-2027.stoutdart257.chatgpt.site/admin-v3?rev=8">Logi sisse</a>
   </footer>
   <dialog id="rsvp-dialog" aria-labelledby="rsvp-title">

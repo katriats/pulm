@@ -248,3 +248,11 @@
 - Muudatused: eemaldasin kõrvalteksti ja selle stiili. Pilt säilis.
 - Kontrollid: kontrollisin HTML-i, git diff --check õnnestus ja kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Vastamise nupud kohtumispaiga jaotise asemel
+
+- Issue: [#21](https://github.com/katriats/pulm/issues/21)
+- Eesmärk: asendada kohtumispaiga jaotis vastamise nuppudega ning eemaldada jaluse tervitus.
+- Muudatused: eemaldasin kohtumispaiga jaotise ja jaluse tervituse. Tõstsin nupud jaotise asemele. Peo info aadressilingi suunasin otse kaardile.
+- Kontrollid: vaatasin HTML-i ja stiilid üle. Git diff --check õnnestus ja kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
