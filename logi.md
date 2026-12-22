@@ -240,3 +240,11 @@
 - Muudatused: tõstsin mõlemad nupud kutse ülaosast jalusesse ja joondasin need keskele. Vormiga seotud atribuut ja kalendrilingi fail säilisid.
 - Kontrollid: HTML-i muudatuste ülevaatus ja git diff --check õnnestusid. Kõik 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Pildi kõrvalteksti eemaldamine
+
+- Issue: [#20](https://github.com/katriats/pulm/issues/20)
+- Eesmärk: eemaldada pildi kõrvalt tekst SUVI · 2027.
+- Muudatused: eemaldasin kõrvalteksti ja selle stiili. Pilt säilis.
+- Kontrollid: kontrollisin HTML-i, git diff --check õnnestus ja kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
