@@ -272,3 +272,11 @@
 - Muudatused: tõstsin teate pealkirja ja infokaartide vahele ning kohandasin vahesid.
 - Kontrollid: kontrollisin teksti asukohta HTML-is. Git diff --check ja 22 automaattesti läbisid.
 - Tulemus: muudatus on valmis avaldamiseks.
+
+## 2026-12-22 — Peo info paigutuse täpsustus
+
+- Issue: [#24](https://github.com/katriats/pulm/issues/24)
+- Eesmärk: viia lasteta peo teade märgitud kohta ja lühendada vastamisnupu juures kuvatavat infot.
+- Muudatused: tõstsin lasteta peo teate infokaartide alla. Parkimise juhis ja vastamise tähtaeg asuvad lühidalt vastamisnupu juures. Kingituse info säilis.
+- Kontrollid: kontrollisin HTML-i järjekorda ja stiile. Git diff --check õnnestus ning kõik 22 automaattesti läbisid.
+- Tulemus: muudatus on valmis avaldamiseks.
