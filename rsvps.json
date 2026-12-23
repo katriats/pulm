@@ -40,5 +40,12 @@
     "companionName": "Diana",
     "attendance": "yes",
     "submittedAt": "2026-12-23T16:29:02.933Z"
+  },
+  {
+    "id": "47805d59-d6f0-4611-a242-93f91a35817a",
+    "name": "Katrin",
+    "companionName": "Ardi",
+    "attendance": "yes",
+    "submittedAt": "2026-12-23T20:38:51.751Z"
   }
 ]
